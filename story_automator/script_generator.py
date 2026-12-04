@@ -1,0 +1,108 @@
+"""Story script generation via Gemini Interactions API or local JSON file."""
+
+from __future__ import annotations
+
+import json
+import os
+import re
+from pathlib import Path
+from typing import Optional
+
+from .schemas import ChannelConfig, StoryProject
+
+
+def slugify(text: str) -> str:
+    slug = re.sub(r"[^a-zA-Z0-9]+", "-", text.strip().lower()).strip("-")
+    return slug[:64] or "untitled-story"
+
+
+def load_story_file(path: Path) -> StoryProject:
+    data = json.loads(path.read_text(encoding="utf-8"))
+    return StoryProject.model_validate(data)
+
+
+def generate_story_with_gemini(
+    topic: str,
+    config: ChannelConfig,
+    target_minutes: Optional[float] = None,
+    tone: Optional[str] = None,
+    slug: Optional[str] = None,
+) -> StoryProject:
+    """Generate a full 5-10 minute structured YouTube story using Gemini 4."""
+    api_key = os.environ.get("GEMINI_API_KEY")
+    if not api_key:
+        raise RuntimeError(
+            "GEMINI_API_KEY is not set. Set GEMINI_API_KEY or pass --story-file to use an existing story JSON."
+        )
+
+    from google import genai
+
+    minutes = target_minutes or config.target_duration_minutes
+    minutes = max(5.0, min(10.0, minutes))
+    target_words = int(minutes * 148)
+    scene_count = max(12, min(24, int(round(minutes * 2.4))))
+    words_per_scene = max(50, target_words // scene_count)
+    story_tone = tone or config.script.tone
+    story_slug = slug or slugify(topic)
+
+    prompt = f"""
+You are an elite documentary & narrative YouTube scriptwriter for the channel "{config.channel_name}".
+Write a gripping, immersive, completely original {minutes:.1f}-minute narrative story script about:
+TOPIC: {topic}
+
+Target audience: {config.script.audience}
+Narrative tone: {story_tone}
+
+Strict requirements:
+1. Total spoken word count across all scenes MUST be approximately {target_words} words (~{minutes:.1f} minutes at 148 words/minute).
+2. Break the story into exactly {scene_count} sequential scenes (~{words_per_scene} spoken words per scene).
+3. Scene 1 MUST open with a high-retention cold-open hook in the first two sentences.
+4. Write natural, vivid spoken prose with rhythmic pacing (no stage directions, no "[pause]" brackets, no bullet points, no markdown inside narration).
+5. Each scene needs:
+   - `image_prompt`: a richly detailed 16:9 visual prompt for keyframe art (setting, lighting, composition, mood — no text/letters).
+   - `search_keywords`: 2 to 3 concrete visual keywords (e.g., "Mary Celeste ship", "Atlantic ocean storm", "iceberg ship") to retrieve real archival photos/paintings on Wikimedia Commons.
+   - `video_prompt`: a dynamic action & camera-movement prompt describing continuous motion matching the narration (e.g., waves crashing, character walking, lantern swinging, camera tracking forward) for AI video generation.
+   - `motion_effects`: 1 to 3 matching atmospheric effect tags chosen from ["rain", "fog", "dust", "smoke", "birds", "flare", "lantern_flicker", "lighthouse_beam", "spray", "ship_bob", "camera_shake", "water_shimmer"].
+6. Alternate `camera_motion` thoughtfully across scenes using only: "zoom_in", "zoom_out", "pan_left", "pan_right".
+7. Set `slug` to "{story_slug}" and `target_minutes` to {minutes:.1f}.
+8. Include a clickable YouTube title (under 65 chars), SEO description, 8-12 relevant tags, and a dramatic `thumbnail_prompt`.
+""".strip()
+
+    from google import genai
+    from google.genai import types
+
+    client = genai.Client(
+        api_key=api_key,
+        http_options=types.HttpOptions(timeout=90_000),
+    )
+    models_to_try = [config.script.gemini_model]
+    for fallback in ("gemini-3.8-flash", "gemini-3.5-flash-lite"):
+        if fallback not in models_to_try:
+            models_to_try.append(fallback)
+
+    last_err: Exception | None = None
+    interaction = None
+    for model_name in models_to_try:
+        try:
+            interaction = client.interactions.create(
+                model=model_name,
+                input=prompt,
+                response_format={
+                    "type": "text",
+                    "mime_type": "application/json",
+                    "schema": StoryProject.model_json_schema(),
+                },
+                store=False,
+            )
+            break
+        except Exception as exc:
+            last_err = exc
+            print(f"Script model {model_name} unavailable ({type(exc).__name__}), trying fallback...")
+
+    if interaction is None:
+        raise RuntimeError(f"All Gemini script models failed: {last_err}")
+
+    project = StoryProject.model_validate_json(interaction.output_text)
+    if not project.slug:
+        project.slug = story_slug
+    return project

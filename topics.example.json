@@ -1,0 +1,16 @@
+[
+  {
+    "topic": "The Unsolved Mystery of the Flannan Isles Lighthouse Keepers (1900)",
+    "slug": "flannan-isles-mystery",
+    "target_minutes": 6.0,
+    "tone": "cinematic atmospheric mystery",
+    "story_file": "stories/demo_flannan_isles/story.json",
+    "images_dir": "stories/demo_flannan_isles/images"
+  },
+  {
+    "topic": "The Ship Found Drifting With Every Clock Frozen: The Ghost Ship Baychimo",
+    "slug": "ghost-ship-baychimo",
+    "target_minutes": 7.0,
+    "tone": "cinematic maritime documentary"
+  }
+]

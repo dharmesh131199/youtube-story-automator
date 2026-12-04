@@ -1,0 +1,77 @@
+name: Midnight YouTube Story Batch
+
+on:
+  schedule:
+    # 18:30 UTC = 00:00 (Midnight) IST (+05:30). Adjust if using another timezone.
+    - cron: "30 18 * * *"
+  workflow_dispatch:
+    inputs:
+      count:
+        description: "Number of videos to process (defaults to 5 from channel_profile.json)"
+        required: false
+        default: ""
+      dry_run:
+        description: "Preview scheduled slots without rendering/uploading"
+        type: boolean
+        required: false
+        default: false
+      no_upload:
+        description: "Render videos without uploading to YouTube"
+        type: boolean
+        required: false
+        default: false
+
+permissions:
+  contents: write
+
+jobs:
+  daily-midnight-upload:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    env:
+      TZ: Asia/Kolkata
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      YOUTUBE_CLIENT_SECRET_JSON: ${{ secrets.YOUTUBE_CLIENT_SECRET_JSON }}
+      YOUTUBE_TOKEN_JSON: ${{ secrets.YOUTUBE_TOKEN_JSON }}
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+
+      - name: Install system fonts and dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends fonts-dejavu-core libass9
+          pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Run daily 5-video midnight batch
+        run: |
+          ARGS="--profile-file channel/channel_profile.json --queue-file channel/topics_queue.json --history-file channel/published_history.json --config config.example.json --out output --credentials-dir credentials"
+          if [ -n "${{ github.event.inputs.count }}" ]; then
+            ARGS="$ARGS --count ${{ github.event.inputs.count }}"
+          fi
+          if [ "${{ github.event.inputs.dry_run }}" = "true" ]; then
+            ARGS="$ARGS --dry-run"
+          fi
+          if [ "${{ github.event.inputs.no_upload }}" = "true" ]; then
+            ARGS="$ARGS --no-upload"
+          fi
+          python -u -m story_automator daily-run $ARGS
+
+      - name: Persist published history and refilled topic queue
+        if: ${{ github.event.inputs.dry_run != 'true' && github.event.inputs.no_upload != 'true' }}
+        run: |
+          git config user.name "youtube-story-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add channel/published_history.json channel/topics_queue.json
+          if ! git diff --cached --quiet; then
+            git commit -m "chore: update published history after midnight batch [skip ci]"
+            git push
+          fi

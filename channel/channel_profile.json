@@ -1,0 +1,27 @@
+{
+  "profile_name": "dharmesh-qtonz-dev",
+  "google_account_email": "dharmesh.qtonz.dev@gmail.com",
+  "channel_name": "Archive of the Unexplained",
+  "handle": "@archiveoftheunexplained-t1x",
+  "category_id": "27",
+  "default_language": "en",
+  "made_for_kids": false,
+  "videos_per_day": 5,
+  "run_time_local": "00:00",
+  "privacy_status": "private",
+  "use_scheduled_publish": true,
+  "stagger_publish_hours": [6, 10, 14, 18, 22],
+  "upload_captions": true,
+  "auto_refill_queue": true,
+  "min_queue_buffer": 10,
+  "refill_batch_size": 20,
+  "default_tags": [
+    "unsolved mysteries",
+    "true history stories",
+    "documentary storytelling",
+    "historical mysteries",
+    "weird history",
+    "storytime documentary"
+  ],
+  "description_footer": "\n\n---\nSubscribe to Archive of the Unexplained for 5 daily deep-dive stories across maritime mysteries, lost cities, strange science, and unforgettable human survival.\n#UnsolvedMysteries #HistoryStories #Documentary"
+}

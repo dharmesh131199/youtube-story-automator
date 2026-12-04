@@ -1,0 +1,48 @@
+{
+  "channel_name": "Chronicles & Curiosities",
+  "target_duration_minutes": 6.0,
+  "video": {
+    "provider": "motion-fx",
+    "width": 1280,
+    "height": 720,
+    "fps": 24,
+    "preset": "veryfast",
+    "crf": 22,
+    "scene_pause_seconds": 0.6,
+    "crossfade_seconds": 0.5,
+    "ken_burns_zoom": 1.08,
+    "burn_subtitles": true,
+    "chapter_cards": true,
+    "gemini_model": "gemini-omni-1.2-flash",
+    "gemini_resolution": "720p",
+    "use_image_first_frame": true
+  },
+  "voice": {
+    "provider": "edge-tts",
+    "edge_voice": "en-US-BrianNeural",
+    "edge_rate": "-4%",
+    "edge_pitch": "-2Hz",
+    "gemini_model": "gemini-3.8-flash-tts",
+    "gemini_voice": "Charon",
+    "gemini_style": "warm, gripping documentary storyteller with measured dramatic pacing"
+  },
+  "script": {
+    "provider": "gemini",
+    "gemini_model": "gemini-3.5-flash-lite",
+    "tone": "cinematic documentary storytelling",
+    "audience": "curious general YouTube audience"
+  },
+  "images": {
+    "provider": "wikimedia",
+    "gemini_model": "gemini-nano-banana-2.1",
+    "aspect_ratio": "16:9",
+    "image_size": "2K",
+    "style_prompt": "cinematic atmospheric digital painting, dramatic moody lighting, rich painterly textures, ultra-detailed widescreen film still, no text or watermarks"
+  },
+  "audio_bed": {
+    "enabled": true,
+    "mood": "mystery",
+    "volume": 0.10,
+    "fade_seconds": 3.0
+  }
+}

@@ -1,0 +1,177 @@
+[
+  {
+    "topic": "The Ghost Ship Mary Celeste Found Sailing With Hot Breakfast on the Table",
+    "slug": "mary-celeste-ghost-ship",
+    "target_minutes": 6.0,
+    "tone": "cinematic maritime mystery",
+    "mood": "mystery"
+  },
+  {
+    "topic": "The Lost Roanoke Colony: 115 Settlers Who Vanished Leaving One Word Carved in Wood",
+    "slug": "roanoke-lost-colony",
+    "target_minutes": 6.5,
+    "tone": "atmospheric historical mystery",
+    "mood": "history"
+  },
+  {
+    "topic": "The Subterranean City of Derinkuyu Discovered Behind a Basement Wall",
+    "slug": "derinkuyu-underground-city",
+    "target_minutes": 6.0,
+    "tone": "awe-inspiring archaeological documentary",
+    "mood": "history"
+  },
+  {
+    "topic": "The Wow! Signal: 72 Seconds That Radio Astronomers Still Cannot Explain",
+    "slug": "the-wow-signal-1977",
+    "target_minutes": 6.0,
+    "tone": "gripping science mystery",
+    "mood": "scifi"
+  },
+  {
+    "topic": "Ernest Shackleton's Endurance: 22 Men Trapped on Antarctic Pack Ice",
+    "slug": "shackleton-endurance-survival",
+    "target_minutes": 7.5,
+    "tone": "epic true survival narrative",
+    "mood": "calm"
+  },
+  {
+    "topic": "The SS Baychimo: The Arctic Ghost Ship Spotted Drifting Alone for 38 Years",
+    "slug": "ss-baychimo-arctic-ghost",
+    "target_minutes": 6.0,
+    "tone": "cinematic maritime documentary",
+    "mood": "mystery"
+  },
+  {
+    "topic": "The Dancing Plague of 1518 That Gripped an Entire Medieval City",
+    "slug": "dancing-plague-1518",
+    "target_minutes": 6.0,
+    "tone": "haunting historical curiosity",
+    "mood": "history"
+  },
+  {
+    "topic": "The Antikythera Mechanism: A 2,000-Year-Old Analog Computer Pulled From a Shipwreck",
+    "slug": "antikythera-ancient-computer",
+    "target_minutes": 6.5,
+    "tone": "wonder-filled ancient science documentary",
+    "mood": "history"
+  },
+  {
+    "topic": "The Taos Hum: The Low Frequency Sound Only Two Percent of Listeners Can Hear",
+    "slug": "the-taos-hum-enigma",
+    "target_minutes": 5.5,
+    "tone": "eerie acoustic investigation",
+    "mood": "scifi"
+  },
+  {
+    "topic": "Juliane Koepcke: Falling Two Miles Into the Amazon Rainforest and Walking Out Alive",
+    "slug": "juliane-koepcke-amazon-survival",
+    "target_minutes": 7.0,
+    "tone": "intense human survival documentary",
+    "mood": "calm"
+  },
+  {
+    "topic": "The Missing Sodder Children: Five Siblings Who Vanished on Christmas Eve 1945",
+    "slug": "sodder-children-christmas-1945",
+    "target_minutes": 7.0,
+    "tone": "somber investigative mystery",
+    "mood": "mystery"
+  },
+  {
+    "topic": "The Bronze Age Collapse: How Five Great Empires Fell Within Fifty Years",
+    "slug": "bronze-age-collapse-mystery",
+    "target_minutes": 7.5,
+    "tone": "sweeping historical documentary",
+    "mood": "history"
+  },
+  {
+    "topic": "The Eye of the Sahara: Why Researchers Still Debate the Richat Structure",
+    "slug": "eye-of-the-sahara-richat",
+    "target_minutes": 6.0,
+    "tone": "exploratory geological mystery",
+    "mood": "scifi"
+  },
+  {
+    "topic": "The Year Without a Summer: When Snow Fell in July Across the Northern Hemisphere",
+    "slug": "year-without-summer-1816",
+    "target_minutes": 6.5,
+    "tone": "dramatic climate history",
+    "mood": "history"
+  },
+  {
+    "topic": "Ada Blackjack: The Lone Survivor Who Outlived an Arctic Expedition on Wrangel Island",
+    "slug": "ada-blackjack-wrangel-island",
+    "target_minutes": 7.0,
+    "tone": "inspiring survival documentary",
+    "mood": "calm"
+  },
+  {
+    "topic": "The Voynich Manuscript: Six Centuries of Cipher Experts Defeated by One Book",
+    "slug": "voynich-manuscript-cipher",
+    "target_minutes": 6.5,
+    "tone": "intriguing historical mystery",
+    "mood": "mystery"
+  },
+  {
+    "topic": "Gobekli Tepe: The 11,000-Year-Old Stone Sanctuary Buried Intentionally in Sand",
+    "slug": "gobekli-tepe-buried-temple",
+    "target_minutes": 6.5,
+    "tone": "ancient archaeological mystery",
+    "mood": "history"
+  },
+  {
+    "topic": "Ball Lightning: The Floating Electric Orbs That Slip Straight Through Glass Windows",
+    "slug": "ball-lightning-phenomenon",
+    "target_minutes": 5.5,
+    "tone": "curious science documentary",
+    "mood": "scifi"
+  },
+  {
+    "topic": "The Library of Timbuktu: How Families Hid 300,000 Ancient Manuscripts in Desert Trunks",
+    "slug": "timbuktu-hidden-manuscripts",
+    "target_minutes": 6.5,
+    "tone": "inspiring cultural history",
+    "mood": "history"
+  },
+  {
+    "topic": "Poon Lim: 133 Days Adrift Alone on a Wooden Raft in the South Atlantic",
+    "slug": "poon-lim-133-days-adrift",
+    "target_minutes": 7.0,
+    "tone": "gripping maritime survival",
+    "mood": "calm"
+  },
+  {
+    "topic": "The Oak Island Money Pit: Two Hundred Years of Flooded Tunnels and False Leads",
+    "slug": "oak-island-money-pit",
+    "target_minutes": 6.5,
+    "tone": "treasure mystery documentary",
+    "mood": "mystery"
+  },
+  {
+    "topic": "The 1908 Tunguska Event: The Siberian Blast That Flattened 80 Million Trees",
+    "slug": "tunguska-event-1908",
+    "target_minutes": 6.5,
+    "tone": "dramatic science history",
+    "mood": "scifi"
+  },
+  {
+    "topic": "Nan Madol: The Floating Basalt City Built Over Coral Reefs in the Pacific",
+    "slug": "nan-madol-pacific-venice",
+    "target_minutes": 6.0,
+    "tone": "atmospheric lost city documentary",
+    "mood": "history"
+  },
+  {
+    "topic": "The Green Children of Woolpit: Two Strangers Who Appeared in Twelfth-Century England",
+    "slug": "green-children-of-woolpit",
+    "target_minutes": 6.0,
+    "tone": "folklore and history investigation",
+    "mood": "mystery"
+  },
+  {
+    "topic": "Apollo 13's Forgotten Heroes: How Ground Engineers Built a Lifesaver From Duct Tape",
+    "slug": "apollo-13-ground-engineers",
+    "target_minutes": 7.0,
+    "tone": "high-stakes space survival",
+    "mood": "scifi"
+  }
+]

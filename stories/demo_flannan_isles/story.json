@@ -1,0 +1,140 @@
+{
+  "slug": "flannan-isles-mystery",
+  "title": "The Lighthouse Where Three Men Vanished Without a Trace",
+  "hook": "On December 15th, 1900, a steamship passing a lonely Scottish rock noticed something impossible: the brightest beacon in the North Atlantic had gone completely dark.",
+  "description": "In December 1900, three experienced lighthouse keepers—James Ducat, Thomas Marshall, and Donald McArthur—vanished from the remote Flannan Isles off Scotland without leaving a single body or clear explanation. Meals sat untouched, clocks had stopped, and an eerie final logbook entry hinted at a storm no mainland weather station ever recorded. Explore the full atmospheric story of one of maritime history's greatest unsolved mysteries.",
+  "tags": [
+    "Flannan Isles Mystery",
+    "Unsolved History",
+    "Maritime Mystery",
+    "True Mystery Story",
+    "Documentary Storytelling",
+    "Scottish Lighthouse",
+    "Eilean Mor",
+    "Historical Mysteries"
+  ],
+  "thumbnail_prompt": "Dramatic cinematic digital painting of a towering stone lighthouse perched atop jagged black sea cliffs in a raging North Atlantic storm, lantern room strangely dark, crashing white waves, moody teal and amber twilight sky, 16:9 widescreen, no text",
+  "target_minutes": 6.0,
+  "scenes": [
+    {
+      "scene_number": 1,
+      "chapter_title": "The Darkened Beacon",
+      "narration": "On the freezing night of December fifteenth, nineteen hundred, the steamship Archtor fought its way through heavy Atlantic swells toward the coast of Scotland. On the bridge, the captain raised his binoculars toward a jagged silhouette rising out of the sea: Eilean Mor, the largest of the remote Flannan Isles. Normally, its brand-new lighthouse swept a brilliant white beam across twenty miles of treacherous water. Tonight, however, the stone tower stood completely blind against the storm.",
+      "image_prompt": "Cinematic widescreen digital painting of a 1900s steamship navigating dark stormy North Atlantic swells at night, looking toward a distant jagged rocky island silhouette with an unlit stone lighthouse tower on the cliff, moody slate blue and silver moonlight, atmospheric mist, no text",
+      "video_prompt": "The 1900s steamship pitches and rolls through heavy dark Atlantic waves as thick coal smoke pours from its funnel and diagonal rain lashes across the moonlight toward the unlit lighthouse cliff.",
+      "camera_motion": "zoom_in",
+      "motion_effects": ["ship_bob", "rain", "smoke", "fog"],
+      "mood_cue": "mysterious and foreboding"
+    },
+    {
+      "scene_number": 2,
+      "chapter_title": "A Lonely Rock at the Edge of the World",
+      "narration": "Known locally as the Seven Hunters, the Flannan Isles were barely more than stark basalt cliffs beaten mercilessly by wind and salt spray. Only one year earlier, engineers had completed a seventy-five-foot whitewashed lighthouse at its summit, designed to guard ships traveling between Europe and North America. Because the island was so isolated, three keepers lived there on rotating shifts, cut off from the mainland for weeks at a time with nothing but seabirds, stone walls, and the endless roar of the ocean.",
+      "image_prompt": "Atmospheric painterly illustration of the remote Flannan Isles at twilight, dramatic sheer black basalt sea cliffs rising from churning ocean, a solitary 75-foot white stone lighthouse perched on the grassy summit, seabirds circling in overcast stormy sky, 16:9 widescreen, no text",
+      "video_prompt": "Slow sweeping aerial camera glides past sheer black basalt cliffs as ocean spray bursts upward, storm clouds drift across the sky, and seabirds wheel around the solitary whitewashed lighthouse.",
+      "camera_motion": "pan_right",
+      "motion_effects": ["birds", "spray", "fog"],
+      "mood_cue": "reflective and cinematic"
+    },
+    {
+      "scene_number": 3,
+      "chapter_title": "The Three Keepers",
+      "narration": "That December, the island was manned by three seasoned veterans of the Northern Lighthouse Board. Head keeper James Ducat brought more than two decades of steady service. Beside him were Thomas Marshall, a meticulous second assistant known for keeping detailed journals, and Donald McArthur, an experienced occasional keeper filling in for a colleague on leave. By every account, these were calm, disciplined men who understood the moods of the North Atlantic better than almost anyone alive.",
+      "image_prompt": "Moody vintage-inspired oil-style digital painting inside a warm 1900s lighthouse watchroom, three rugged Scottish lighthouse keepers in heavy wool sweaters and oilskin coats checking brass instruments and logbooks by warm lantern glow while rain streaks the windowpane, 16:9 widescreen, no text",
+      "video_prompt": "Inside the stone watchroom, warm oil-lantern light flickers across the faces of the three keepers as they inspect nautical charts and brass instruments while rain streaks down the dark windowpane.",
+      "camera_motion": "zoom_out",
+      "motion_effects": ["lantern_flicker", "dust", "rain"],
+      "mood_cue": "warm yet somber"
+    },
+    {
+      "scene_number": 4,
+      "chapter_title": "The Relief Ship Arrives",
+      "narration": "Bad weather delayed the relief tender Hesperus until noon on December twenty-sixth, eleven days after the light was first reported missing. As Captain Jim Harvie brought the vessel near the eastern landing stage, an unsettling silence greeted the crew. No flag fluttered from the mast. No provisioning boxes had been hauled down to the dock. Harvie blew the ship's whistle repeatedly and fired a bright distress flare into the gray sky, waiting for a figure to appear on the cliff path. Nobody came.",
+      "image_prompt": "Cinematic widescreen illustration of a small early-1900s steam tender ship Hesperus anchored off a steep rocky Scottish island landing in pale gray winter fog, a bright red distress flare arcing into the overcast sky above the silent empty cliffs, dramatic tension, no text",
+      "video_prompt": "The relief tender bobs gently in gray winter swells below the silent cliffs as thick fog drifts past and a glowing crimson distress flare arcs high into the overcast sky.",
+      "camera_motion": "pan_left",
+      "motion_effects": ["ship_bob", "flare", "fog", "smoke"],
+      "mood_cue": "tense and expectant"
+    },
+    {
+      "scene_number": 5,
+      "chapter_title": "A Silent Climb",
+      "narration": "Relief keeper Joseph Moore climbed into a small rowboat and fought through the surf to reach the stone steps carved into the rock. As he ascended the steep narrow railway leading toward the compound, an inexplicable dread settled over him. The entrance gate was shut tight. Passing through the courtyard, Moore noticed the heavy outer door stood closed, yet the kitchen door beyond it hung slightly ajar. Calling out the names of his friends, he heard only the echo of his own voice against damp stone.",
+      "image_prompt": "Atmospheric digital painting from behind a solitary man in a wool coat and cap climbing steep stone cliff steps beside a narrow iron rail track toward a silent walled lighthouse compound shrouded in drifting sea mist, moody muted blues and grays, 16:9 widescreen, no text",
+      "video_prompt": "Camera follows Joseph Moore climbing the wet stone steps beside the narrow iron railway as chilling sea mist drifts across the empty lighthouse compound ahead.",
+      "camera_motion": "zoom_in",
+      "motion_effects": ["fog", "spray"],
+      "mood_cue": "suspenseful and quiet"
+    },
+    {
+      "scene_number": 6,
+      "chapter_title": "The Untouched Kitchen",
+      "narration": "Inside the living quarters, time appeared to have frozen mid-breath. A cold hearth held gray ashes long dead. On the wooden table sat half-eaten plates of meat and potatoes beside an overturned chair, as if someone had sprung up in sudden alarm. Every wall clock in the building had stopped at the exact same hour. In the coatroom, two sets of waterproof oilskins were missing, while Donald McArthur's heavy coat still hung neatly on its peg—a baffling clue, because no veteran keeper would step into a winter gale without one.",
+      "image_prompt": "Highly detailed moody painting of an empty 1900s stone lighthouse kitchen interior, an untouched meal on a wooden table with one overturned wooden chair, cold stone fireplace, a stopped pendulum clock on the wall, dim cold daylight filtering through a small window, eerie stillness, 16:9, no text",
+      "video_prompt": "Slow haunting push-in across the silent lighthouse kitchen where cold daylight illuminates drifting dust motes over the untouched meal, overturned chair, and stopped wall clock.",
+      "camera_motion": "zoom_out",
+      "motion_effects": ["dust", "fog"],
+      "mood_cue": "eerie and detailed"
+    },
+    {
+      "scene_number": 7,
+      "chapter_title": "Everything in Order Above",
+      "narration": "Moore hurried up the spiral iron staircase to inspect the lantern room at the top of the tower, half-expecting to find the keepers collapsed from coal-gas fumes or illness. Instead, the lamp was spotless. Its wicks were neatly trimmed, the brass reflectors gleamed, and the oil reservoirs were completely full, ready to be lit at dusk. Nothing inside the tower suggested panic, fire, or struggle. Whatever pulled the three men away from their post had happened outdoors—after their daily chores were already finished.",
+      "image_prompt": "Cinematic interior illustration of the glass-walled lighthouse lantern room at the top of the tower, gleaming polished brass Fresnel lens and trimmed oil lamps perfectly maintained in quiet overcast daylight, vast gray Atlantic ocean visible outside the curved glass panes, 16:9, no text",
+      "video_prompt": "Camera pans smoothly across the spotless glass-walled lantern room as dust motes float in overcast daylight around the gleaming brass Fresnel lens and vast gray sea outside.",
+      "camera_motion": "pan_right",
+      "motion_effects": ["dust", "fog"],
+      "mood_cue": "curious and investigative"
+    },
+    {
+      "scene_number": 8,
+      "chapter_title": "Shattered Iron on the West Landing",
+      "narration": "When the crew searched the western landing stage on the opposite side of the island, they found the first signs of violent force. More than a hundred feet above the waterline, heavy wooden boxes that stored mooring ropes had been smashed open, their contents strewn across the rocks. Thick iron railings bolted into solid concrete were twisted and bent like soft wire. A massive boulder weighing over a ton had been wrenched from its resting place and hurled farther up the cliffside.",
+      "image_prompt": "Dramatic wide painting of a rugged western cliffside landing platform high above churning white ocean foam, massive twisted and bent iron railings anchored in concrete, splintered wooden supply crates, wet glistening black basalt rock under stormy clouds, 16:9 widescreen, no text",
+      "video_prompt": "Stormy wind-driven rain and white sea spray surge across the high cliffside landing platform with twisted iron railings and drenched black basalt rock.",
+      "camera_motion": "pan_left",
+      "motion_effects": ["spray", "rain", "camera_shake"],
+      "mood_cue": "dramatic and ominous"
+    },
+    {
+      "scene_number": 9,
+      "chapter_title": "The Strange Final Logbook",
+      "narration": "Back in the watchroom, investigators opened Thomas Marshall's leather-bound logbook, hoping for an ordinary explanation. Instead, its final pages baffled every reader. On December twelfth, Marshall described severe winds unlike anything he had witnessed in twenty years, writing that head keeper James Ducat had grown unusually quiet and that Donald McArthur had been weeping. On December thirteenth, the storm still raged, and the men prayed together. Then came the final entry on December fifteenth: Storm ended. Sea calm. God is over all.",
+      "image_prompt": "Close atmospheric painting of an open weathered 1900s leather-bound maritime logbook resting on a dark wooden desk beside a brass oil lamp and fountain pen, dramatic chiaroscuro lighting casting deep shadows, antique paper pages filled with faded cursive ink lines, 16:9 widescreen, no text",
+      "video_prompt": "Intimate close-up of the weathered maritime logbook as warm flickering oil-lamp light dances across the faded ink pages and tiny dust motes drift through the shadow.",
+      "camera_motion": "zoom_in",
+      "motion_effects": ["lantern_flicker", "dust"],
+      "mood_cue": "haunting and intimate"
+    },
+    {
+      "scene_number": 10,
+      "chapter_title": "A Storm Nobody Saw",
+      "narration": "Those haunting sentences raised an even deeper puzzle. According to coastal weather records on the nearby Isle of Lewis, the weather on December twelfth and thirteenth had been relatively mild—calm enough that local fishing boats put out to sea without trouble. Why, then, were three veteran keepers weeping and praying inside a fortress of solid stone? And if the sea was calm on the morning of December fifteenth, as the final log entry claimed, what could possibly have claimed all three men later that very afternoon?",
+      "image_prompt": "Split-atmosphere cinematic seascape painting showing a deceptively calm glassy dark Atlantic sea under low silver-violet clouds near the rocky Flannan Isles silhouette, distant pale horizon, quiet haunting stillness before a sudden unseen wave, 16:9 widescreen, no text",
+      "video_prompt": "Deceptively calm dark Atlantic swells shimmer gently beneath drifting silver-violet storm clouds around the distant silhouette of the Flannan Isles lighthouse.",
+      "camera_motion": "zoom_out",
+      "motion_effects": ["water_shimmer", "fog"],
+      "mood_cue": "puzzling and atmospheric"
+    },
+    {
+      "scene_number": 11,
+      "chapter_title": "The Freak Wave Theory",
+      "narration": "In January nineteen hundred and one, Superintendent Robert Muirhead submitted the official inquiry report. He concluded that two keepers had gone down to the western landing to secure loose equipment in hissing surf, leaving McArthur behind in the kitchen. When an unexpectedly massive rogue wave surged up the cliff, McArthur may have spotted the danger from the window and bolted outside without his coat to warn them—only for a second towering wall of water to sweep all three men off the rock in seconds.",
+      "image_prompt": "Epic dramatic painting of an enormous towering North Atlantic rogue wave crashing explosively up a sheer black basalt cliff toward a small stone landing platform, blinding white sea spray rising a hundred feet into a dark slate storm sky, visceral scale and power, 16:9 widescreen, no text",
+      "video_prompt": "An immense North Atlantic rogue wave explodes violently up the sheer basalt cliff with blinding white sea spray, storm rain, and dramatic camera impact tremor.",
+      "camera_motion": "zoom_in",
+      "motion_effects": ["camera_shake", "spray", "rain"],
+      "mood_cue": "intense and climactic"
+    },
+    {
+      "scene_number": 12,
+      "chapter_title": "Echoes Across the Atlantic",
+      "narration": "Muirhead's explanation became the official verdict, yet rumors refused to fade. Newspapers whispered of sea monsters, madness, mutiny, or a passing vessel that spirited the men away. Not a single body was ever recovered from the cold waters around Eilean Mor. Today, the lighthouse still stands above the empty cliffs, automated and silent since nineteen seventy-one—leaving behind stopped clocks, an unfinished meal, and a century-old riddle that the Atlantic Ocean still keeps to itself.",
+      "image_prompt": "Serene yet haunting golden-blue twilight wide painting of the lonely Flannan Isles lighthouse standing tall above calm mist-wrapped basalt cliffs, a luminous beam cutting gently through dusk across the vast empty Atlantic Ocean, timeless documentary finale, 16:9 widescreen, no text",
+      "video_prompt": "At golden-blue twilight, drifting mist wraps the basalt cliffs while the lighthouse lantern casts a luminous rotating beam slowly sweeping across the Atlantic horizon.",
+      "camera_motion": "pan_right",
+      "motion_effects": ["lighthouse_beam", "fog", "water_shimmer"],
+      "mood_cue": "reflective and lingering"
+    }
+  ]
+}
