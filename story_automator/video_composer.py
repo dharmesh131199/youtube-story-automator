@@ -466,9 +466,9 @@ def build_shorts_teaser(
 
     font_name = "Segoe UI" if platform.system() == "Windows" else "DejaVu Sans"
     sub_style = (
-        f"FontName={font_name},FontSize=18,Bold=1,Alignment=2,"
+        f"FontName={font_name},FontSize=13,Bold=1,Alignment=2,"
         "PrimaryColour=&H00FFFFFF,OutlineColour=&H00000000,"
-        "BackColour=&H99000000,BorderStyle=4,Outline=1,Shadow=0,MarginV=82"
+        "BackColour=&H99000000,BorderStyle=4,Outline=1,Shadow=0,MarginV=92"
     )
 
     cmd = [
