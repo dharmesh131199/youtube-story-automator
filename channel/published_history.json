@@ -11,5 +11,70 @@
     "studio_url": "https://studio.youtube.com/video/Nu9ExuDT1s4/edit",
     "privacy_status": "public",
     "publish_at": null
+  },
+  {
+    "slot": 1,
+    "slug": "roanoke-lost-colony",
+    "topic": "The Lost Roanoke Colony: 115 Settlers Who Vanished Leaving One Word Carved in Wood",
+    "title": "The Lost Roanoke Colony: 115 Settlers Who Vanished",
+    "duration": "11:15",
+    "processed_at": "2026-12-07T10:20:06.826595+05:30",
+    "video_id": "cpsNM6U2f3A",
+    "watch_url": "https://www.youtube.com/watch?v=cpsNM6U2f3A",
+    "studio_url": "https://studio.youtube.com/video/cpsNM6U2f3A/edit",
+    "privacy_status": "private",
+    "publish_at": "2026-12-08T00:30:00Z"
+  },
+  {
+    "slot": 2,
+    "slug": "derinkuyu-underground-city",
+    "topic": "The Subterranean City of Derinkuyu Discovered Behind a Basement Wall",
+    "title": "What Was Hiding Behind This Basement Wall?",
+    "duration": "11:42",
+    "processed_at": "2026-12-07T10:34:43.960226+05:30",
+    "video_id": "vSUqneAlvGc",
+    "watch_url": "https://www.youtube.com/watch?v=vSUqneAlvGc",
+    "studio_url": "https://studio.youtube.com/video/vSUqneAlvGc/edit",
+    "privacy_status": "private",
+    "publish_at": "2026-12-08T04:30:00Z"
+  },
+  {
+    "slot": 3,
+    "slug": "the-wow-signal-1977",
+    "topic": "The Wow! Signal: 72 Seconds That Radio Astronomers Still Cannot Explain",
+    "title": "The 72-Second Message From Deep Space That Still Haunts Us",
+    "duration": "11:02",
+    "processed_at": "2026-12-07T10:47:24.785808+05:30",
+    "video_id": "C6N-wVR6XIs",
+    "watch_url": "https://www.youtube.com/watch?v=C6N-wVR6XIs",
+    "studio_url": "https://studio.youtube.com/video/C6N-wVR6XIs/edit",
+    "privacy_status": "private",
+    "publish_at": "2026-12-07T08:30:00Z"
+  },
+  {
+    "slot": 4,
+    "slug": "shackleton-endurance-survival",
+    "topic": "Ernest Shackleton's Endurance: 22 Men Trapped on Antarctic Pack Ice",
+    "title": "Trapped on the Ice: The True Story of Shackleton's Endurance",
+    "duration": "07:31",
+    "processed_at": "2026-12-07T10:57:25.141617+05:30",
+    "video_id": "hCcI4k13jjg",
+    "watch_url": "https://www.youtube.com/watch?v=hCcI4k13jjg",
+    "studio_url": "https://studio.youtube.com/video/hCcI4k13jjg/edit",
+    "privacy_status": "private",
+    "publish_at": "2026-12-07T12:30:00Z"
+  },
+  {
+    "slot": 5,
+    "slug": "ss-baychimo-arctic-ghost",
+    "topic": "The SS Baychimo: The Arctic Ghost Ship Spotted Drifting Alone for 38 Years",
+    "title": "The Ghost Ship That Sailed Itself For 38 Years",
+    "duration": "06:53",
+    "processed_at": "2026-12-07T11:06:33.747320+05:30",
+    "video_id": "pAzySRhjkeU",
+    "watch_url": "https://www.youtube.com/watch?v=pAzySRhjkeU",
+    "studio_url": "https://studio.youtube.com/video/pAzySRhjkeU/edit",
+    "privacy_status": "private",
+    "publish_at": "2026-12-07T16:30:00Z"
   }
 ]
