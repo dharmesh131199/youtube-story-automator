@@ -51,6 +51,19 @@ jobs:
           pip install --upgrade pip
           pip install -r requirements.txt
 
+      - name: Preflight check (secrets & YouTube channel link)
+        run: |
+          python - << 'PY'
+          import os, sys
+          missing = [k for k in ("GEMINI_API_KEY", "YOUTUBE_CLIENT_SECRET_JSON", "YOUTUBE_TOKEN_JSON") if not os.environ.get(k, "").strip()]
+          if missing:
+              print("ERROR: Missing GitHub Repository Secrets:", ", ".join(missing))
+              print("Add them under: Repo -> Settings -> Secrets and variables -> Actions -> Repository secrets")
+              sys.exit(1)
+          print("All 3 required secrets are present.")
+          PY
+          python -u -m story_automator youtube-whoami --profile dharmesh-qtonz-dev --credentials-dir credentials
+
       - name: Run daily 5-video midnight batch
         run: |
           ARGS="--profile-file channel/channel_profile.json --queue-file channel/topics_queue.json --history-file channel/published_history.json --config config.example.json --out output --credentials-dir credentials"
