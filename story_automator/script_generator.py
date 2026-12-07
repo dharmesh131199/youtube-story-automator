@@ -65,7 +65,10 @@ Strict requirements:
    - `motion_effects`: 1 to 3 matching atmospheric effect tags chosen from ["rain", "fog", "dust", "smoke", "birds", "flare", "lantern_flicker", "lighthouse_beam", "spray", "ship_bob", "camera_shake", "water_shimmer"].
 6. Alternate `camera_motion` thoughtfully across scenes using only: "zoom_in", "zoom_out", "pan_left", "pan_right".
 7. Set `slug` to "{story_slug}" and `target_minutes` to {minutes:.1f}.
-8. Include a clickable YouTube title (under 65 chars), SEO description, 8-12 relevant tags, and a dramatic `thumbnail_prompt`.
+8. Search-optimized YouTube packaging:
+   - `title`: Under 68 characters. MUST include the exact searchable topic/person/place name PLUS a compelling curiosity hook (e.g., "Derinkuyu: The Underground City Found Behind a Basement Wall").
+   - `thumbnail_text`: Strictly 2 to 4 punchy uppercase words creating mystery (e.g., "FOUND EMPTY", "72 SECONDS", "115 VANISHED") — never repeat the full title.
+   - Include a keyword-rich SEO `description`, 8-12 relevant `tags`, and a dramatic `thumbnail_prompt`.
 """.strip()
 
     from google import genai

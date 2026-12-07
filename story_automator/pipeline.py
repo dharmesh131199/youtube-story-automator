@@ -9,7 +9,7 @@ from typing import Optional
 from .image_provider import create_youtube_thumbnail, resolve_scene_images
 from .schemas import ChannelConfig, StoryProject
 from .script_generator import generate_story_with_gemini, load_story_file, slugify
-from .video_composer import compose_full_video
+from .video_composer import build_shorts_teaser, compose_full_video
 from .voice_provider import synthesize_scene_audio
 
 
@@ -105,6 +105,18 @@ def run_story_pipeline(
         mood=config.audio_bed.mood,
     )
 
+    short_mp4: Optional[Path] = None
+    if config.video.generate_short:
+        print("      Building 9:16 YouTube Short teaser...")
+        short_mp4 = build_shorts_teaser(
+            project=project,
+            render_infos=render_infos,
+            scene_assets=scene_assets,
+            work_dir=work_dir,
+            output_dir=project_dir,
+            config=config,
+        )
+
     chapters_text = chapters_path.read_text(encoding="utf-8").strip()
     full_description = f"{project.description.strip()}\n\nChapters:\n{chapters_text}\n"
     total_video_seconds = sum(r.duration_seconds for r in render_infos)
@@ -119,6 +131,7 @@ def run_story_pipeline(
         "description": full_description,
         "tags": project.tags,
         "video_file": str(final_mp4.resolve()),
+        "short_video_file": str(short_mp4.resolve()) if short_mp4 else None,
         "thumbnail_file": str(thumb_path.resolve()),
         "subtitles_file": str(srt_path.resolve()),
         "chapters_file": str(chapters_path.resolve()),

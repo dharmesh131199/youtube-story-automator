@@ -13,6 +13,8 @@
     "ken_burns_zoom": 1.08,
     "burn_subtitles": true,
     "chapter_cards": true,
+    "generate_short": true,
+    "short_max_seconds": 48.0,
     "render_workers": 2,
     "gemini_model": "gemini-omni-1.2-flash",
     "gemini_resolution": "720p",

@@ -12,8 +12,10 @@ from typing import List, Optional, Tuple
 
 import imageio_ffmpeg
 
+from PIL import Image, ImageDraw, ImageFont
+
 from .audio_bed import generate_ambient_bed
-from .motion_fx import ensure_fx_assets
+from .motion_fx import ensure_fx_assets, _load_ui_font
 from .schemas import ChannelConfig, StoryProject
 from .video_provider import produce_scene_video_clip
 
@@ -374,3 +376,170 @@ def compose_full_video(
         raise RuntimeError(f"FFmpeg final master failed:\n{proc.stderr[-1500:]}")
 
     return final_mp4, srt_path, chapters_path, render_infos
+
+
+def _render_short_overlay_png(output_path: Path, channel_name: str) -> Path:
+    """Create a sleek 720x1280 transparent HUD overlay for vertical YouTube Shorts."""
+    output_path.parent.mkdir(parents=True, exist_ok=True)
+    w, h = 720, 1280
+    img = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    draw = ImageDraw.Draw(img)
+
+    f_top = _load_ui_font(20, bold=True)
+    f_cta = _load_ui_font(22, bold=True)
+
+    # Top badge
+    top_txt = channel_name.upper()[:28]
+    tb = draw.textbbox((0, 0), top_txt, font=f_top)
+    pw = (tb[2] - tb[0]) + 44
+    px = (w - pw) // 2
+    draw.rounded_rectangle([px, 64, px + pw, 108], radius=22, fill=(10, 14, 22, 195), outline=(224, 168, 68, 210), width=2)
+    draw.text((px + 22, 74), top_txt, font=f_top, fill=(246, 200, 92, 255))
+
+    # Bottom CTA pill above YouTube Shorts UI controls
+    cta = "WATCH FULL DOCUMENTARY ON CHANNEL"
+    cb = draw.textbbox((0, 0), cta, font=f_cta)
+    cw = (cb[2] - cb[0]) + 48
+    cx = (w - cw) // 2
+    draw.rounded_rectangle([cx, 1055, cx + cw, 1105], radius=12, fill=(212, 148, 48, 235))
+    draw.text((cx + 24, 1067), cta, font=f_cta, fill=(14, 16, 22, 255))
+
+    img.save(output_path, format="PNG")
+    return output_path
+
+
+def build_shorts_teaser(
+    project: StoryProject,
+    render_infos: List[SceneRenderInfo],
+    scene_assets: List[Tuple[Path, Path, float, List[Tuple[float, float, str]]]],
+    work_dir: Path,
+    output_dir: Path,
+    config: ChannelConfig,
+) -> Path:
+    """Build a vertical 9:16 YouTube Short (25-52s) from the opening hook scenes."""
+    aud_seg_dir = work_dir / "audio_segments"
+    use_count = 1
+    if len(render_infos) >= 2 and (render_infos[0].duration_seconds + render_infos[1].duration_seconds) <= 52.0:
+        use_count = 2
+
+    chosen_infos = render_infos[:use_count]
+    short_dur = sum(r.duration_seconds for r in chosen_infos)
+
+    # Build Short SRT directly from the chosen opening scenes
+    short_srt_entries: List[str] = []
+    idx = 1
+    cursor = 0.0
+    for info, (_img, _aud, _dur, cues) in zip(chosen_infos, scene_assets[:use_count]):
+        for rel_s, rel_e, txt in cues:
+            abs_s = cursor + rel_s
+            abs_e = min(cursor + info.duration_seconds - 0.05, cursor + rel_e)
+            if abs_e <= abs_s:
+                abs_e = abs_s + 1.4
+            short_srt_entries.append(
+                f"{idx}\n{format_srt_timestamp(abs_s)} --> {format_srt_timestamp(abs_e)}\n{txt.strip()}\n"
+            )
+            idx += 1
+        cursor += info.duration_seconds
+
+    short_srt = work_dir / "short_subtitles.srt"
+    short_srt.write_text("\n".join(short_srt_entries), encoding="utf-8")
+
+    # Concat chosen video & audio clips
+    vid_list = work_dir / "short_vid_concat.txt"
+    vid_list.write_text(
+        "\n".join(f"file '{r.clip_path.resolve().as_posix()}'" for r in chosen_infos) + "\n",
+        encoding="utf-8",
+    )
+    aud_list = work_dir / "short_aud_concat.txt"
+    aud_list.write_text(
+        "\n".join(
+            f"file '{(aud_seg_dir / f'seg_{r.scene_number:02d}.m4a').resolve().as_posix()}'"
+            for r in chosen_infos
+        )
+        + "\n",
+        encoding="utf-8",
+    )
+
+    hud_png = _render_short_overlay_png(work_dir / "fx_assets" / "short_hud.png", config.channel_name)
+    bed_wav = work_dir / "ambient_bed.wav"
+    short_mp4 = output_dir / f"{project.slug}_short.mp4"
+
+    font_name = "Segoe UI" if platform.system() == "Windows" else "DejaVu Sans"
+    sub_style = (
+        f"FontName={font_name},FontSize=18,Bold=1,Alignment=2,"
+        "PrimaryColour=&H00FFFFFF,OutlineColour=&H00000000,"
+        "BackColour=&H99000000,BorderStyle=4,Outline=1,Shadow=0,MarginV=82"
+    )
+
+    cmd = [
+        get_ffmpeg_exe(),
+        "-y",
+        "-f",
+        "concat",
+        "-safe",
+        "0",
+        "-i",
+        str(vid_list.resolve()),
+        "-f",
+        "concat",
+        "-safe",
+        "0",
+        "-i",
+        str(aud_list.resolve()),
+        "-loop",
+        "1",
+        "-t",
+        f"{short_dur:.3f}",
+        "-i",
+        str(hud_png.resolve()),
+    ]
+    if bed_wav.exists():
+        cmd.extend(["-i", str(bed_wav.resolve())])
+
+    vf = (
+        f"[0:v]scale=-1:1280:flags=lanczos,crop=720:1280,"
+        f"subtitles=short_subtitles.srt:force_style='{sub_style}'[vsub];"
+        f"[2:v]fps={config.video.fps},format=rgba[hud];"
+        f"[vsub][hud]overlay=0:0:shortest=1,format=yuv420p[vout]"
+    )
+    if bed_wav.exists():
+        af = (
+            f"[3:a]aresample=44100,aformat=channel_layouts=stereo,"
+            f"volume={config.audio_bed.volume * 1.15:.3f},atrim=0:{short_dur:.3f}[bed];"
+            f"[1:a][bed]amix=inputs=2:duration=first:dropout_transition=1,alimiter=limit=0.95[aout]"
+        )
+        fc = f"{vf};{af}"
+        map_a = "[aout]"
+    else:
+        fc = vf
+        map_a = "1:a"
+
+    cmd.extend(
+        [
+            "-filter_complex",
+            fc,
+            "-map",
+            "[vout]",
+            "-map",
+            map_a,
+            "-t",
+            f"{short_dur:.3f}",
+            "-c:v",
+            "libx264",
+            "-preset",
+            config.video.preset,
+            "-crf",
+            str(config.video.crf),
+            "-c:a",
+            "aac",
+            "-b:a",
+            "192k",
+            "-movflags",
+            "+faststart",
+            str(short_mp4.resolve()),
+        ]
+    )
+    proc = subprocess.run(cmd, cwd=str(work_dir), capture_output=True, text=True, encoding="utf-8", errors="replace")
+    if proc.returncode != 0:
+        raise RuntimeError(f"FFmpeg Shorts render failed:\n{proc.stderr[-1200:]}")
+    return short_mp4

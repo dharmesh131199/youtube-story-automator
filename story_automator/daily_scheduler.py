@@ -24,11 +24,13 @@ class ChannelProfile(BaseModel):
     category_id: str = "27"
     default_language: str = "en"
     made_for_kids: bool = False
-    videos_per_day: int = 5
+    videos_per_day: int = 2
+    upload_shorts: bool = True
     run_time_local: str = "00:00"
     privacy_status: str = "private"
     use_scheduled_publish: bool = True
-    stagger_publish_hours: List[int] = Field(default_factory=lambda: [6, 10, 14, 18, 22])
+    stagger_publish_hours: List[int] = Field(default_factory=lambda: [10, 18])
+    short_stagger_publish_hours: List[int] = Field(default_factory=lambda: [7, 21])
     upload_captions: bool = False
     auto_playlist: bool = True
     auto_refill_queue: bool = True
@@ -224,6 +226,7 @@ def run_daily_batch(
         metadata["tags"] = merged_tags
 
         upload_info: Dict[str, Any] = {"status": "RENDERED_ONLY"}
+        short_upload_info: Dict[str, Any] = {}
         if upload_enabled:
             upload_info = upload_video_package(
                 profile_name=profile.profile_name,
@@ -239,6 +242,43 @@ def run_daily_batch(
                 description_footer=profile.description_footer,
             )
 
+            short_file = metadata.get("short_video_file")
+            if profile.upload_shorts and short_file and Path(short_file).exists():
+                short_publish_iso = (
+                    compute_staggered_publish_iso(idx, profile.short_stagger_publish_hours)
+                    if profile.use_scheduled_publish
+                    else None
+                )
+                full_url = upload_info.get("watch_url", "")
+                short_meta = {
+                    "title": f"{str(metadata['title'])[:88]} #Shorts",
+                    "description": (
+                        f"Watch the full {metadata['duration_formatted']} documentary here: {full_url}\n\n"
+                        f"#Shorts #UnsolvedMysteries #History"
+                    ),
+                    "tags": list(dict.fromkeys(["Shorts", *metadata.get("tags", [])])),
+                    "video_file": short_file,
+                    "mood": metadata.get("mood"),
+                }
+                print(f"      Uploading paired 9:16 Short (publish_at={short_publish_iso or 'immediate'})...")
+                short_res = upload_video_package(
+                    profile_name=profile.profile_name,
+                    metadata=short_meta,
+                    credentials_root=credentials_root,
+                    privacy_status=profile.privacy_status,
+                    publish_at_iso=short_publish_iso,
+                    category_id=profile.category_id,
+                    default_language=profile.default_language,
+                    made_for_kids=profile.made_for_kids,
+                    upload_captions=False,
+                    auto_playlist=False,
+                )
+                short_upload_info = {
+                    "short_video_id": short_res.get("video_id"),
+                    "short_watch_url": short_res.get("watch_url"),
+                    "short_publish_at": short_res.get("publish_at"),
+                }
+
         record = {
             "slot": idx + 1,
             "slug": slug,
@@ -247,6 +287,7 @@ def run_daily_batch(
             "duration": metadata["duration_formatted"],
             "processed_at": datetime.now().astimezone().isoformat(),
             **upload_info,
+            **short_upload_info,
         }
         history.append(record)
         history_path.parent.mkdir(parents=True, exist_ok=True)

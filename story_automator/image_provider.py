@@ -153,6 +153,11 @@ SKIP_MEDIA_TOKENS = (
     "locator",
     "diagram",
     "chart",
+    "hotel",
+    "tourist",
+    "parking",
+    "plaque",
+    "sign_",
     ".svg",
     ".pdf",
 )
@@ -331,6 +336,11 @@ MOOD_BADGES = {
 }
 
 
+def _default_thumb_hook(title: str) -> str:
+    words = [w for w in re.findall(r"[A-Za-z0-9']+", title) if len(w) > 2]
+    return " ".join(words[:3]).upper() if words else "TRUE STORY"
+
+
 def create_youtube_thumbnail(
     project: StoryProject,
     hero_image_path: Path,
@@ -338,7 +348,7 @@ def create_youtube_thumbnail(
     custom_thumbnail: Optional[Path] = None,
     mood: str = "mystery",
 ) -> Path:
-    """Create a 1280x720 YouTube thumbnail with auto-fit title and mood badge."""
+    """Create a high-CTR 1280x720 YouTube thumbnail with dramatic mood and 2-4 word hook."""
     output_path.parent.mkdir(parents=True, exist_ok=True)
     src = custom_thumbnail if (custom_thumbnail and custom_thumbnail.exists()) else hero_image_path
 
@@ -351,41 +361,47 @@ def create_youtube_thumbnail(
         top = (resized.height - target_h) // 2
         canvas = resized.crop((left, top, left + target_w, top + target_h))
 
-    canvas = ImageEnhance.Contrast(canvas).enhance(1.14)
+    # Cinematic moody documentary grading so daylight archival photos still pop
+    canvas = ImageEnhance.Brightness(canvas).enhance(0.84)
+    canvas = ImageEnhance.Contrast(canvas).enhance(1.24)
+    canvas = ImageEnhance.Color(canvas).enhance(0.90)
+
     overlay = Image.new("RGBA", (1280, 720), (0, 0, 0, 0))
     odraw = ImageDraw.Draw(overlay)
-    # Dark cinematic gradient band at bottom for bold readable title
-    for y in range(290, 720):
-        alpha = int(225 * ((y - 290) / 430) ** 1.15)
-        odraw.line([(0, y), (1280, y)], fill=(8, 10, 16, alpha))
+    # Deep cinematic gradient at bottom for bold hook readability
+    for y in range(260, 720):
+        alpha = int(235 * ((y - 260) / 460) ** 1.15)
+        odraw.line([(0, y), (1280, y)], fill=(6, 9, 15, alpha))
 
     composed = Image.alpha_composite(canvas.convert("RGBA"), overlay).convert("RGB")
     draw = ImageDraw.Draw(composed)
-    badge_font = _load_font(26, bold=True)
+    badge_font = _load_font(28, bold=True)
 
     badge_text, badge_color = MOOD_BADGES.get(mood, MOOD_BADGES["mystery"])
     bb = draw.textbbox((0, 0), badge_text, font=badge_font)
-    bw = (bb[2] - bb[0]) + 40
-    draw.rounded_rectangle([54, 48, 54 + bw, 96], radius=8, fill=badge_color)
-    draw.text((74, 58), badge_text, font=badge_font, fill=(14, 14, 18))
+    bw = (bb[2] - bb[0]) + 44
+    draw.rounded_rectangle([54, 48, 54 + bw, 100], radius=8, fill=badge_color)
+    draw.text((76, 59), badge_text, font=badge_font, fill=(14, 14, 18))
 
-    # Auto-fit title font & wrapping so the full title never gets cut off
-    upper_title = project.title.upper()
-    title_font = _load_font(56, bold=True)
-    lines = textwrap.wrap(upper_title, width=28)
-    for font_size, wrap_w in ((58, 25), (52, 29), (46, 33)):
+    hook_raw = (project.thumbnail_text or "").strip() or _default_thumb_hook(project.title)
+    hook_text = " ".join(hook_raw.upper().split()[:4])
+
+    title_font = _load_font(86, bold=True)
+    lines = textwrap.wrap(hook_text, width=16)
+    for font_size, wrap_w in ((92, 14), (80, 17), (68, 21)):
         cand_font = _load_font(font_size, bold=True)
-        cand_lines = textwrap.wrap(upper_title, width=wrap_w)
-        if len(cand_lines) <= 2 or (font_size == 46 and len(cand_lines) <= 3):
+        cand_lines = textwrap.wrap(hook_text, width=wrap_w)
+        if len(cand_lines) <= 2:
             title_font = cand_font
-            lines = cand_lines[:3]
+            lines = cand_lines
             break
 
-    line_h = int(title_font.size * 1.18) if hasattr(title_font, "size") else 64
-    y_pos = 720 - 46 - len(lines) * line_h
-    for line in lines:
-        draw.text((58, y_pos + 4), line, font=title_font, fill=(0, 0, 0))
-        draw.text((54, y_pos), line, font=title_font, fill=(252, 248, 238))
+    line_h = int(title_font.size * 1.12) if hasattr(title_font, "size") else 94
+    y_pos = 720 - 54 - len(lines) * line_h
+    for idx, line in enumerate(lines[:2]):
+        color = (246, 200, 92) if idx == len(lines[:2]) - 1 and len(lines[:2]) > 1 else (255, 252, 244)
+        draw.text((60, y_pos + 5), line, font=title_font, fill=(0, 0, 0))
+        draw.text((54, y_pos), line, font=title_font, fill=color)
         y_pos += line_h
 
     composed.save(output_path, format="PNG")
