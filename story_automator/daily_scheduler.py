@@ -29,7 +29,8 @@ class ChannelProfile(BaseModel):
     privacy_status: str = "private"
     use_scheduled_publish: bool = True
     stagger_publish_hours: List[int] = Field(default_factory=lambda: [6, 10, 14, 18, 22])
-    upload_captions: bool = True
+    upload_captions: bool = False
+    auto_playlist: bool = True
     auto_refill_queue: bool = True
     min_queue_buffer: int = 10
     refill_batch_size: int = 20
@@ -234,6 +235,7 @@ def run_daily_batch(
                 default_language=profile.default_language,
                 made_for_kids=profile.made_for_kids,
                 upload_captions=profile.upload_captions,
+                auto_playlist=profile.auto_playlist,
                 description_footer=profile.description_footer,
             )
 

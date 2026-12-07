@@ -102,6 +102,7 @@ def run_story_pipeline(
         hero_image_path=image_paths[0],
         output_path=project_dir / "thumbnail.png",
         custom_thumbnail=custom_thumb,
+        mood=config.audio_bed.mood,
     )
 
     chapters_text = chapters_path.read_text(encoding="utf-8").strip()
@@ -111,6 +112,7 @@ def run_story_pipeline(
     metadata = {
         "title": project.title,
         "slug": project.slug,
+        "mood": config.audio_bed.mood,
         "duration_seconds": round(total_video_seconds, 2),
         "duration_formatted": f"{int(total_video_seconds // 60):02d}:{int(total_video_seconds % 60):02d}",
         "scene_count": len(render_infos),

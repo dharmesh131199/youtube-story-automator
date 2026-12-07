@@ -122,6 +122,62 @@ def get_authenticated_channel_info(
     }
 
 
+MOOD_PLAYLISTS = {
+    "mystery": (
+        "Maritime & Unexplained Mysteries",
+        "True unsolved disappearances, ghost ships, and enduring historical riddles.",
+    ),
+    "history": (
+        "Lost History & Ancient Civilizations",
+        "Forgotten underground cities, lost colonies, and turning points of the ancient world.",
+    ),
+    "scifi": (
+        "Strange Science & Space Enigmas",
+        "Unexplained astronomical signals, atmospheric phenomena, and scientific anomalies.",
+    ),
+    "calm": (
+        "True Survival & Expedition Epics",
+        "Harrowing true tales of endurance, polar survival, and survival against impossible odds.",
+    ),
+}
+
+
+_PLAYLIST_CACHE: Dict[str, str] = {}
+
+
+def _assign_to_mood_playlist(youtube, video_id: str, mood: Optional[str]) -> Optional[str]:
+    """Find or create a playlist for this story pillar and add the uploaded video."""
+    title, desc = MOOD_PLAYLISTS.get(mood or "mystery", MOOD_PLAYLISTS["mystery"])
+    playlist_id = _PLAYLIST_CACHE.get(title)
+    if not playlist_id:
+        existing = youtube.playlists().list(part="snippet", mine=True, maxResults=25).execute()
+        for pl in existing.get("items", []):
+            pl_title = pl.get("snippet", {}).get("title")
+            if pl_title:
+                _PLAYLIST_CACHE[pl_title] = pl["id"]
+        playlist_id = _PLAYLIST_CACHE.get(title)
+    if not playlist_id:
+        created = youtube.playlists().insert(
+            part="snippet,status",
+            body={
+                "snippet": {"title": title, "description": desc},
+                "status": {"privacyStatus": "public"},
+            },
+        ).execute()
+        playlist_id = created["id"]
+        _PLAYLIST_CACHE[title] = playlist_id
+    youtube.playlistItems().insert(
+        part="snippet",
+        body={
+            "snippet": {
+                "playlistId": playlist_id,
+                "resourceId": {"kind": "youtube#video", "videoId": video_id},
+            }
+        },
+    ).execute()
+    return playlist_id
+
+
 def upload_video_package(
     profile_name: str,
     metadata: Dict[str, Any],
@@ -131,7 +187,8 @@ def upload_video_package(
     category_id: str = "27",
     default_language: str = "en",
     made_for_kids: bool = False,
-    upload_captions: bool = True,
+    upload_captions: bool = False,
+    auto_playlist: bool = True,
     description_footer: str = "",
 ) -> Dict[str, Any]:
     """Upload MP4 video, thumbnail, and SRT captions to the linked YouTube channel."""
@@ -154,6 +211,8 @@ def upload_video_package(
     status_body: Dict[str, Any] = {
         "privacyStatus": effective_privacy,
         "selfDeclaredMadeForKids": made_for_kids,
+        "embeddable": True,
+        "publicStatsViewable": True,
     }
     if publish_at_iso:
         status_body["publishAt"] = publish_at_iso
@@ -229,10 +288,19 @@ def upload_video_package(
         except HttpError as err:
             print(f"      Warning: Caption upload skipped ({err.resp.status}): {err}")
 
+    playlist_id = None
+    if auto_playlist:
+        try:
+            playlist_id = _assign_to_mood_playlist(youtube, video_id, metadata.get("mood"))
+            print(f"      Added to playlist: {playlist_id}")
+        except HttpError as err:
+            print(f"      Warning: Playlist assignment skipped ({err.resp.status}): {err}")
+
     return {
         "video_id": video_id,
         "watch_url": f"https://www.youtube.com/watch?v={video_id}",
         "studio_url": f"https://studio.youtube.com/video/{video_id}/edit",
         "privacy_status": effective_privacy,
         "publish_at": publish_at_iso,
+        "playlist_id": playlist_id,
     }

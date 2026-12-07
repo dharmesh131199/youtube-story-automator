@@ -18,6 +18,7 @@ class VideoConfig(BaseModel):
     ken_burns_zoom: float = 1.08
     burn_subtitles: bool = True
     chapter_cards: bool = True
+    render_workers: int = 2
     gemini_model: str = "gemini-omni-1.2-flash"
     gemini_resolution: Literal["360p", "720p", "1080p", "4k"] = "720p"
     use_image_first_frame: bool = True

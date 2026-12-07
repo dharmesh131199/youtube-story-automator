@@ -38,10 +38,10 @@ def generate_story_with_gemini(
     from google import genai
 
     minutes = target_minutes or config.target_duration_minutes
-    minutes = max(5.0, min(10.0, minutes))
-    target_words = int(minutes * 148)
-    scene_count = max(12, min(24, int(round(minutes * 2.4))))
-    words_per_scene = max(50, target_words // scene_count)
+    minutes = max(5.0, min(9.5, minutes))
+    target_words = int(minutes * 140)
+    scene_count = max(10, min(16, int(round(minutes * 2.0))))
+    words_per_scene = max(48, min(68, target_words // scene_count))
     story_tone = tone or config.script.tone
     story_slug = slug or slugify(topic)
 
@@ -54,8 +54,8 @@ Target audience: {config.script.audience}
 Narrative tone: {story_tone}
 
 Strict requirements:
-1. Total spoken word count across all scenes MUST be approximately {target_words} words (~{minutes:.1f} minutes at 148 words/minute).
-2. Break the story into exactly {scene_count} sequential scenes (~{words_per_scene} spoken words per scene).
+1. Total spoken word count across all scenes MUST stay between {int(target_words * 0.9)} and {int(target_words * 1.05)} words (~{minutes:.1f} minutes). Do NOT exceed {int(target_words * 1.1)} total spoken words.
+2. Break the story into exactly {scene_count} sequential scenes, with {words_per_scene - 8} to {words_per_scene + 8} spoken words per scene (concise, punchy 2-4 sentence paragraphs).
 3. Scene 1 MUST open with a high-retention cold-open hook in the first two sentences.
 4. Write natural, vivid spoken prose with rhythmic pacing (no stage directions, no "[pause]" brackets, no bullet points, no markdown inside narration).
 5. Each scene needs:

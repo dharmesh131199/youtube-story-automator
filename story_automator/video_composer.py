@@ -5,6 +5,7 @@ from __future__ import annotations
 import platform
 import re
 import subprocess
+from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass
 from pathlib import Path
 from typing import List, Optional, Tuple
@@ -12,6 +13,7 @@ from typing import List, Optional, Tuple
 import imageio_ffmpeg
 
 from .audio_bed import generate_ambient_bed
+from .motion_fx import ensure_fx_assets
 from .schemas import ChannelConfig, StoryProject
 from .video_provider import produce_scene_video_clip
 
@@ -176,28 +178,16 @@ def compose_full_video(
     current_start = 0.0
     n_scenes = len(project.scenes)
 
+    # Pre-generate shared FX overlay textures before parallel scene rendering
+    ensure_fx_assets(work_dir / "fx_assets", config.video.width, config.video.height)
+
+    scene_tasks = []
     for i, (scene, (img_path, aud_path, aud_dur, cues)) in enumerate(zip(project.scenes, scene_assets)):
         seg_dur = aud_dur + config.video.scene_pause_seconds
-        # Overlap allowance on video clip i < n-1 so xfade preserves exact speech timeline
         vid_dur = seg_dur + (xfade_dur if i < n_scenes - 1 else 0.0)
-
         clip_path = clips_dir / f"scene_{scene.scene_number:02d}.mp4"
-        print(f"      Animating Scene {scene.scene_number:02d}/{n_scenes} ({vid_dur:.1f}s, {config.video.provider})...")
-        produce_scene_video_clip(
-            scene=scene,
-            image_path=img_path,
-            output_clip=clip_path,
-            video_duration=vid_dur,
-            work_dir=work_dir,
-            config=config,
-            videos_dir=videos_dir,
-            overwrite=overwrite,
-        )
-
         padded_aud = aud_seg_dir / f"seg_{scene.scene_number:02d}.m4a"
-        if not padded_aud.exists() or overwrite:
-            _pad_scene_audio(aud_path, padded_aud, seg_dur)
-        padded_audio_paths.append(padded_aud)
+        scene_tasks.append((scene, img_path, aud_path, cues, seg_dur, vid_dur, clip_path, padded_aud))
 
         render_infos.append(
             SceneRenderInfo(
@@ -208,6 +198,7 @@ def compose_full_video(
                 clip_path=clip_path,
             )
         )
+        padded_audio_paths.append(padded_aud)
 
         for rel_start, rel_end, text in cues:
             abs_start = current_start + rel_start
@@ -222,6 +213,30 @@ def compose_full_video(
             srt_idx += 1
 
         current_start += seg_dur
+
+    def _render_one(task):
+        scene, img_path, aud_path, _cues, seg_dur, vid_dur, clip_path, padded_aud = task
+        print(f"      Animating Scene {scene.scene_number:02d}/{n_scenes} ({vid_dur:.1f}s, {config.video.provider})...")
+        produce_scene_video_clip(
+            scene=scene,
+            image_path=img_path,
+            output_clip=clip_path,
+            video_duration=vid_dur,
+            work_dir=work_dir,
+            config=config,
+            videos_dir=videos_dir,
+            overwrite=overwrite,
+        )
+        if not padded_aud.exists() or overwrite:
+            _pad_scene_audio(aud_path, padded_aud, seg_dur)
+
+    workers = max(1, min(4, config.video.render_workers))
+    if workers > 1 and len(scene_tasks) > 1:
+        with ThreadPoolExecutor(max_workers=workers) as pool:
+            list(pool.map(_render_one, scene_tasks))
+    else:
+        for task in scene_tasks:
+            _render_one(task)
 
     total_duration = current_start
 

@@ -323,13 +323,22 @@ def resolve_scene_images(
     return resolved
 
 
+MOOD_BADGES = {
+    "mystery": ("TRUE MYSTERY", (212, 148, 48)),
+    "history": ("LOST HISTORY", (196, 132, 62)),
+    "scifi": ("SCIENCE ENIGMA", (78, 158, 214)),
+    "calm": ("TRUE SURVIVAL", (76, 170, 128)),
+}
+
+
 def create_youtube_thumbnail(
     project: StoryProject,
     hero_image_path: Path,
     output_path: Path,
     custom_thumbnail: Optional[Path] = None,
+    mood: str = "mystery",
 ) -> Path:
-    """Create a 1280x720 YouTube thumbnail from hero scene or custom artwork."""
+    """Create a 1280x720 YouTube thumbnail with auto-fit title and mood badge."""
     output_path.parent.mkdir(parents=True, exist_ok=True)
     src = custom_thumbnail if (custom_thumbnail and custom_thumbnail.exists()) else hero_image_path
 
@@ -342,30 +351,42 @@ def create_youtube_thumbnail(
         top = (resized.height - target_h) // 2
         canvas = resized.crop((left, top, left + target_w, top + target_h))
 
-    canvas = ImageEnhance.Contrast(canvas).enhance(1.12)
+    canvas = ImageEnhance.Contrast(canvas).enhance(1.14)
     overlay = Image.new("RGBA", (1280, 720), (0, 0, 0, 0))
     odraw = ImageDraw.Draw(overlay)
     # Dark cinematic gradient band at bottom for bold readable title
-    for y in range(340, 720):
-        alpha = int(215 * ((y - 340) / 380) ** 1.2)
+    for y in range(290, 720):
+        alpha = int(225 * ((y - 290) / 430) ** 1.15)
         odraw.line([(0, y), (1280, y)], fill=(8, 10, 16, alpha))
 
     composed = Image.alpha_composite(canvas.convert("RGBA"), overlay).convert("RGB")
     draw = ImageDraw.Draw(composed)
-    title_font = _load_font(62, bold=True)
     badge_font = _load_font(26, bold=True)
 
-    # Top-left accent badge
-    draw.rounded_rectangle([54, 48, 320, 96], radius=8, fill=(212, 148, 48))
-    draw.text((74, 58), "TRUE MYSTERY", font=badge_font, fill=(14, 14, 18))
+    badge_text, badge_color = MOOD_BADGES.get(mood, MOOD_BADGES["mystery"])
+    bb = draw.textbbox((0, 0), badge_text, font=badge_font)
+    bw = (bb[2] - bb[0]) + 40
+    draw.rounded_rectangle([54, 48, 54 + bw, 96], radius=8, fill=badge_color)
+    draw.text((74, 58), badge_text, font=badge_font, fill=(14, 14, 18))
 
-    # Bottom title with crisp shadow
-    lines = textwrap.wrap(project.title.upper(), width=24)[:2]
-    y_pos = 720 - 54 - len(lines) * 74
+    # Auto-fit title font & wrapping so the full title never gets cut off
+    upper_title = project.title.upper()
+    title_font = _load_font(56, bold=True)
+    lines = textwrap.wrap(upper_title, width=28)
+    for font_size, wrap_w in ((58, 25), (52, 29), (46, 33)):
+        cand_font = _load_font(font_size, bold=True)
+        cand_lines = textwrap.wrap(upper_title, width=wrap_w)
+        if len(cand_lines) <= 2 or (font_size == 46 and len(cand_lines) <= 3):
+            title_font = cand_font
+            lines = cand_lines[:3]
+            break
+
+    line_h = int(title_font.size * 1.18) if hasattr(title_font, "size") else 64
+    y_pos = 720 - 46 - len(lines) * line_h
     for line in lines:
         draw.text((58, y_pos + 4), line, font=title_font, fill=(0, 0, 0))
         draw.text((54, y_pos), line, font=title_font, fill=(252, 248, 238))
-        y_pos += 74
+        y_pos += line_h
 
     composed.save(output_path, format="PNG")
     return output_path
