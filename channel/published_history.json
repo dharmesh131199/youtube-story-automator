@@ -76,5 +76,39 @@
     "studio_url": "https://studio.youtube.com/video/pAzySRhjkeU/edit",
     "privacy_status": "private",
     "publish_at": "2026-12-07T16:30:00Z"
+  },
+  {
+    "slot": 1,
+    "slug": "dancing-plague-1518",
+    "topic": "The Dancing Plague of 1518 That Gripped an Entire Medieval City",
+    "title": "The Dancing Plague of 1518: The Madness That Killed Hundreds",
+    "duration": "05:39",
+    "processed_at": "2026-12-08T11:49:39.995675+05:30",
+    "video_id": "lWneTZr-HYM",
+    "watch_url": "https://www.youtube.com/watch?v=lWneTZr-HYM",
+    "studio_url": "https://studio.youtube.com/video/lWneTZr-HYM/edit",
+    "privacy_status": "private",
+    "publish_at": "2026-12-09T04:30:00Z",
+    "playlist_id": "PLdwlgV7YL74g",
+    "short_video_id": "8hO1-mq7xUk",
+    "short_watch_url": "https://www.youtube.com/watch?v=8hO1-mq7xUk",
+    "short_publish_at": "2026-12-09T01:30:00Z"
+  },
+  {
+    "slot": 2,
+    "slug": "antikythera-ancient-computer",
+    "topic": "The Antikythera Mechanism: A 2,000-Year-Old Analog Computer Pulled From a Shipwreck",
+    "title": "The Antikythera Mechanism: 2,000-Year-Old Ancient Computer Found",
+    "duration": "04:39",
+    "processed_at": "2026-12-08T11:54:58.507774+05:30",
+    "video_id": "JBKpN71uL4c",
+    "watch_url": "https://www.youtube.com/watch?v=JBKpN71uL4c",
+    "studio_url": "https://studio.youtube.com/video/JBKpN71uL4c/edit",
+    "privacy_status": "private",
+    "publish_at": "2026-12-08T12:30:00Z",
+    "playlist_id": "PLdwlgV7YL74g",
+    "short_video_id": "CRYhb6jnn14",
+    "short_watch_url": "https://www.youtube.com/watch?v=CRYhb6jnn14",
+    "short_publish_at": "2026-12-08T15:30:00Z"
   }
 ]
