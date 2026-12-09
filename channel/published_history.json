@@ -110,5 +110,39 @@
     "short_video_id": "CRYhb6jnn14",
     "short_watch_url": "https://www.youtube.com/watch?v=CRYhb6jnn14",
     "short_publish_at": "2026-12-08T15:30:00Z"
+  },
+  {
+    "slot": 1,
+    "slug": "the-taos-hum-enigma",
+    "topic": "The Taos Hum: The Low Frequency Sound Only Two Percent of Listeners Can Hear",
+    "title": "The Taos Hum: The Mysterious Sound Only Two Percent Can Hear",
+    "duration": "05:01",
+    "processed_at": "2026-12-09T09:28:53.670685+05:30",
+    "video_id": "sTP1u_tRj_U",
+    "watch_url": "https://www.youtube.com/watch?v=sTP1u_tRj_U",
+    "studio_url": "https://studio.youtube.com/video/sTP1u_tRj_U/edit",
+    "privacy_status": "private",
+    "publish_at": "2026-12-09T04:30:00Z",
+    "playlist_id": "PLAnknQY3_JrA",
+    "short_video_id": "qoA6CsgtZWM",
+    "short_watch_url": "https://www.youtube.com/watch?v=qoA6CsgtZWM",
+    "short_publish_at": "2026-12-10T01:30:00Z"
+  },
+  {
+    "slot": 2,
+    "slug": "juliane-koepcke-amazon-survival",
+    "topic": "Juliane Koepcke: Falling Two Miles Into the Amazon Rainforest and Walking Out Alive",
+    "title": "Juliane Koepcke: Falling Two Miles Into the Amazon and Surviving",
+    "duration": "05:23",
+    "processed_at": "2026-12-09T09:35:38.463382+05:30",
+    "video_id": "6ok4PSUnv-I",
+    "watch_url": "https://www.youtube.com/watch?v=6ok4PSUnv-I",
+    "studio_url": "https://studio.youtube.com/video/6ok4PSUnv-I/edit",
+    "privacy_status": "private",
+    "publish_at": "2026-12-09T12:30:00Z",
+    "playlist_id": "PLB5p7zMpzVLE",
+    "short_video_id": "IfWlkljwhu4",
+    "short_watch_url": "https://www.youtube.com/watch?v=IfWlkljwhu4",
+    "short_publish_at": "2026-12-09T15:30:00Z"
   }
 ]
