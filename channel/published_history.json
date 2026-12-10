@@ -144,5 +144,39 @@
     "short_video_id": "IfWlkljwhu4",
     "short_watch_url": "https://www.youtube.com/watch?v=IfWlkljwhu4",
     "short_publish_at": "2026-12-09T15:30:00Z"
+  },
+  {
+    "slot": 1,
+    "slug": "sodder-children-christmas-1945",
+    "topic": "The Missing Sodder Children: Five Siblings Who Vanished on Christmas Eve 1945",
+    "title": "The Sodder Children: Five Siblings Vanished on Christmas 1945",
+    "duration": "05:59",
+    "processed_at": "2026-12-10T13:26:24.235150+05:30",
+    "video_id": "1JLbzN2ychY",
+    "watch_url": "https://www.youtube.com/watch?v=1JLbzN2ychY",
+    "studio_url": "https://studio.youtube.com/video/1JLbzN2ychY/edit",
+    "privacy_status": "private",
+    "publish_at": "2026-12-11T04:30:00Z",
+    "playlist_id": "PLfNg9jUd81Ys",
+    "short_video_id": "TtnMo0SLpto",
+    "short_watch_url": "https://www.youtube.com/watch?v=TtnMo0SLpto",
+    "short_publish_at": "2026-12-11T01:30:00Z"
+  },
+  {
+    "slot": 2,
+    "slug": "bronze-age-collapse-mystery",
+    "topic": "The Bronze Age Collapse: How Five Great Empires Fell Within Fifty Years",
+    "title": "The Bronze Age Collapse: How Five Great Empires Fell",
+    "duration": "07:37",
+    "processed_at": "2026-12-10T13:33:16.709866+05:30",
+    "video_id": "LJMuq-yoGAE",
+    "watch_url": "https://www.youtube.com/watch?v=LJMuq-yoGAE",
+    "studio_url": "https://studio.youtube.com/video/LJMuq-yoGAE/edit",
+    "privacy_status": "private",
+    "publish_at": "2026-12-10T12:30:00Z",
+    "playlist_id": "PLdwlgV7YL74g",
+    "short_video_id": "jNy55iMagB8",
+    "short_watch_url": "https://www.youtube.com/watch?v=jNy55iMagB8",
+    "short_publish_at": "2026-12-10T15:30:00Z"
   }
 ]
