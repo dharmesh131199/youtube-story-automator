@@ -178,5 +178,39 @@
     "short_video_id": "jNy55iMagB8",
     "short_watch_url": "https://www.youtube.com/watch?v=jNy55iMagB8",
     "short_publish_at": "2026-12-10T15:30:00Z"
+  },
+  {
+    "slot": 1,
+    "slug": "eye-of-the-sahara-richat",
+    "topic": "The Eye of the Sahara: Why Researchers Still Debate the Richat Structure",
+    "title": "The Eye of the Sahara: The Geological Mystery That Baffles Science",
+    "duration": "05:46",
+    "processed_at": "2026-12-11T15:00:17.091382+05:30",
+    "video_id": "Vseqc74zM9Q",
+    "watch_url": "https://www.youtube.com/watch?v=Vseqc74zM9Q",
+    "studio_url": "https://studio.youtube.com/video/Vseqc74zM9Q/edit",
+    "privacy_status": "private",
+    "publish_at": "2026-12-12T04:30:00Z",
+    "playlist_id": "PLAnknQY3_JrA",
+    "short_video_id": "_4OlwQXX2Vg",
+    "short_watch_url": "https://www.youtube.com/watch?v=_4OlwQXX2Vg",
+    "short_publish_at": "2026-12-12T01:30:00Z"
+  },
+  {
+    "slot": 2,
+    "slug": "year-without-summer-1816",
+    "topic": "The Year Without a Summer: When Snow Fell in July Across the Northern Hemisphere",
+    "title": "1816 Year Without a Summer: When Snow Fell in July",
+    "duration": "05:52",
+    "processed_at": "2026-12-11T15:11:20.302457+05:30",
+    "video_id": "4jcj0K_tA-I",
+    "watch_url": "https://www.youtube.com/watch?v=4jcj0K_tA-I",
+    "studio_url": "https://studio.youtube.com/video/4jcj0K_tA-I/edit",
+    "privacy_status": "private",
+    "publish_at": "2026-12-11T12:30:00Z",
+    "playlist_id": "PLdwlgV7YL74g",
+    "short_video_id": "WFViggf2XJg",
+    "short_watch_url": "https://www.youtube.com/watch?v=WFViggf2XJg",
+    "short_publish_at": "2026-12-11T15:30:00Z"
   }
 ]
