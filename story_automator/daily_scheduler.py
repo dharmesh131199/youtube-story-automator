@@ -24,13 +24,13 @@ class ChannelProfile(BaseModel):
     category_id: str = "27"
     default_language: str = "en"
     made_for_kids: bool = False
-    videos_per_day: int = 2
+    videos_per_day: int = 1
     upload_shorts: bool = True
     run_time_local: str = "00:00"
     privacy_status: str = "private"
     use_scheduled_publish: bool = True
-    stagger_publish_hours: List[int] = Field(default_factory=lambda: [10, 18])
-    short_stagger_publish_hours: List[int] = Field(default_factory=lambda: [7, 21])
+    stagger_publish_hours: List[int] = Field(default_factory=lambda: [18])
+    short_stagger_publish_hours: List[int] = Field(default_factory=lambda: [12])
     upload_captions: bool = False
     auto_playlist: bool = True
     auto_refill_queue: bool = True
@@ -250,8 +250,10 @@ def run_daily_batch(
                     else None
                 )
                 full_url = upload_info.get("watch_url", "")
+                raw_short_title = (metadata.get("short_title") or metadata["title"]).strip()
+                short_base = raw_short_title[:58].rstrip(" -:|")
                 short_meta = {
-                    "title": f"{str(metadata['title'])[:88]} #Shorts",
+                    "title": f"{short_base} #Shorts",
                     "description": (
                         f"Watch the full {metadata['duration_formatted']} documentary here: {full_url}\n\n"
                         f"#Shorts #UnsolvedMysteries #History"

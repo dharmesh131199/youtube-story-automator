@@ -101,6 +101,10 @@ class StoryScene(BaseModel):
 class StoryProject(BaseModel):
     slug: str
     title: str
+    short_title: Optional[str] = Field(
+        default=None,
+        description="Punchy scroll-stopping title under 52 chars for the paired #Shorts teaser (distinct from main title).",
+    )
     thumbnail_text: Optional[str] = Field(
         default=None,
         description="2 to 4 bold uppercase words for the thumbnail hook (do NOT repeat the full title).",

@@ -123,6 +123,7 @@ def run_story_pipeline(
 
     metadata = {
         "title": project.title,
+        "short_title": project.short_title,
         "slug": project.slug,
         "mood": config.audio_bed.mood,
         "duration_seconds": round(total_video_seconds, 2),

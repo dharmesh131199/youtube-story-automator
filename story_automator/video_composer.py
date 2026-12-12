@@ -378,7 +378,7 @@ def compose_full_video(
     return final_mp4, srt_path, chapters_path, render_infos
 
 
-def _render_short_overlay_png(output_path: Path, channel_name: str) -> Path:
+def _render_short_overlay_png(output_path: Path, channel_name: str, hook_headline: str = "") -> Path:
     """Create a sleek 720x1280 transparent HUD overlay for vertical YouTube Shorts."""
     output_path.parent.mkdir(parents=True, exist_ok=True)
     w, h = 720, 1280
@@ -386,6 +386,7 @@ def _render_short_overlay_png(output_path: Path, channel_name: str) -> Path:
     draw = ImageDraw.Draw(img)
 
     f_top = _load_ui_font(20, bold=True)
+    f_hook = _load_ui_font(44, bold=True)
     f_cta = _load_ui_font(22, bold=True)
 
     # Top badge
@@ -395,6 +396,16 @@ def _render_short_overlay_png(output_path: Path, channel_name: str) -> Path:
     px = (w - pw) // 2
     draw.rounded_rectangle([px, 64, px + pw, 108], radius=22, fill=(10, 14, 22, 195), outline=(224, 168, 68, 210), width=2)
     draw.text((px + 22, 74), top_txt, font=f_top, fill=(246, 200, 92, 255))
+
+    # Immediate Frame-1 visual hook headline
+    hook = " ".join((hook_headline or "").upper().split()[:4])
+    if hook:
+        hb = draw.textbbox((0, 0), hook, font=f_hook)
+        hw = (hb[2] - hb[0]) + 44
+        hx = (w - hw) // 2
+        draw.rounded_rectangle([hx, 134, hx + hw, 204], radius=12, fill=(8, 12, 20, 195))
+        draw.text((hx + 24, 148), hook, font=f_hook, fill=(0, 0, 0, 220))
+        draw.text((hx + 22, 145), hook, font=f_hook, fill=(255, 252, 244, 255))
 
     # Bottom CTA pill above YouTube Shorts UI controls
     cta = "WATCH FULL DOCUMENTARY ON CHANNEL"
@@ -460,7 +471,8 @@ def build_shorts_teaser(
         encoding="utf-8",
     )
 
-    hud_png = _render_short_overlay_png(work_dir / "fx_assets" / "short_hud.png", config.channel_name)
+    hook_txt = project.thumbnail_text or project.scenes[0].chapter_title
+    hud_png = _render_short_overlay_png(work_dir / "fx_assets" / "short_hud.png", config.channel_name, hook_txt)
     bed_wav = work_dir / "ambient_bed.wav"
     short_mp4 = output_dir / f"{project.slug}_short.mp4"
 

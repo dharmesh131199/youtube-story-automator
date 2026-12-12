@@ -67,6 +67,7 @@ Strict requirements:
 7. Set `slug` to "{story_slug}" and `target_minutes` to {minutes:.1f}.
 8. Search-optimized YouTube packaging:
    - `title`: Under 68 characters. MUST include the exact searchable topic/person/place name PLUS a compelling curiosity hook (e.g., "Derinkuyu: The Underground City Found Behind a Basement Wall").
+   - `short_title`: Under 52 characters (do NOT include #Shorts). A distinct, punchy curiosity question/hook for the 9:16 Short so it reads naturally on mobile.
    - `thumbnail_text`: Strictly 2 to 4 punchy uppercase words creating mystery (e.g., "FOUND EMPTY", "72 SECONDS", "115 VANISHED") — never repeat the full title.
    - Include a keyword-rich SEO `description`, 8-12 relevant `tags`, and a dramatic `thumbnail_prompt`.
 """.strip()
