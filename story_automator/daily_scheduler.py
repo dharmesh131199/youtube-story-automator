@@ -13,6 +13,7 @@ from pydantic import BaseModel, Field
 from .pipeline import load_config, run_story_pipeline
 from .schemas import ChannelConfig
 from .script_generator import slugify
+from .seo_optimizer import optimize_and_score_metadata, research_topic_seo
 from .youtube_uploader import upload_video_package
 
 
@@ -81,7 +82,9 @@ Rotate evenly across these 5 content pillars:
 5. True Survival & Expedition Epics (mood: "calm")
 
 Rules:
-- Each `target_minutes` must be between 5.5 and 8.5.
+- Favor specific, overlooked, low-competition true incidents (exact years, forgotten shipwrecks, declassified events, unusual medical/scientific anomalies) that curious viewers actively search for, rather than over-saturated mega-topics covered by 10M-sub channels.
+- Frame each `topic` with high curiosity and search intent (e.g., "The 1948 Taman Shud Case: The Unbreakable Cipher Found in a Dead Man's Pocket").
+- Each `target_minutes` must be between 5.5 and 8.0.
 - Give each a unique URL-safe `slug`.
 - Do NOT repeat or overlap with any of these existing topics:
 {existing_titles}
@@ -251,18 +254,27 @@ def run_daily_batch(
                 )
                 full_url = upload_info.get("watch_url", "")
                 raw_short_title = (metadata.get("short_title") or metadata["title"]).strip()
-                short_base = raw_short_title[:58].rstrip(" -:|")
+                short_base = raw_short_title[:56].rstrip(" -:|")
+                short_research = research_topic_seo(metadata["title"])
+                kw_line = ", ".join(short_research.autocomplete_keywords[:4]) or metadata["title"]
+                raw_short_desc = (
+                    f"{metadata['title']} — watch the full {metadata['duration_formatted']} documentary on {profile.channel_name}: {full_url}\n\n"
+                    f"Dive deeper into the real historical evidence, timeline, and competing theories behind {kw_line}."
+                )
+                s_title, s_desc, s_tags, s_score, _ = optimize_and_score_metadata(
+                    title=short_base,
+                    description=raw_short_desc,
+                    tags=list(dict.fromkeys(["Shorts", *metadata.get("tags", [])])),
+                    research=short_research,
+                )
                 short_meta = {
-                    "title": f"{short_base} #Shorts",
-                    "description": (
-                        f"Watch the full {metadata['duration_formatted']} documentary here: {full_url}\n\n"
-                        f"#Shorts #UnsolvedMysteries #History"
-                    ),
-                    "tags": list(dict.fromkeys(["Shorts", *metadata.get("tags", [])])),
+                    "title": f"{s_title[:58].rstrip()} #Shorts",
+                    "description": f"{s_desc}\n#Shorts",
+                    "tags": list(dict.fromkeys(["Shorts", *s_tags]))[:20],
                     "video_file": short_file,
                     "mood": metadata.get("mood"),
                 }
-                print(f"      Uploading paired 9:16 Short (publish_at={short_publish_iso or 'immediate'})...")
+                print(f"      Uploading paired 9:16 Short (SEO={s_score}/100, publish_at={short_publish_iso or 'immediate'})...")
                 short_res = upload_video_package(
                     profile_name=profile.profile_name,
                     metadata=short_meta,

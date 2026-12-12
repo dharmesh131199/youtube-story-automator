@@ -18,7 +18,7 @@ from .daily_scheduler import ChannelProfile
 from .image_provider import _fetch_wikimedia_image, create_youtube_thumbnail
 from .schemas import StoryProject, StoryScene
 from .seo_optimizer import optimize_and_score_metadata, research_topic_seo
-from .youtube_uploader import load_credentials
+from .youtube_uploader import load_credentials, post_engagement_comment
 
 
 class RefreshedMetadata(BaseModel):
@@ -268,6 +268,17 @@ def run_sunday_seo_refresh(
         yt.videos().update(part="snippet", body={"id": vid, "snippet": new_snippet}).execute()
         print(f"Updated SEO [{vid}] ({views} views, score={seo_score}/100): '{old_title}' -> '{new_snippet['title']}'")
 
+        comment_count = int(v.get("statistics", {}).get("commentCount", 0))
+        comment_posted = False
+        if comment_count == 0 and refreshed.engagement_question.strip():
+            comment_body = (
+                f"{refreshed.engagement_question.strip()}\n\n"
+                "Explore more unexplained documentaries on Archive of the Unexplained!"
+            )
+            comment_posted = post_engagement_comment(yt, vid, comment_body)
+            if comment_posted:
+                print(f"   Posted starter discussion comment on {vid}")
+
         thumb_updated = False
         if refresh_thumbnails and not is_short and views < 50:
             hero_path = scratch_dir / f"{vid}_hero.png"
@@ -308,6 +319,7 @@ def run_sunday_seo_refresh(
             "old_title": old_title,
             "new_title": new_snippet["title"],
             "thumbnail_refreshed": thumb_updated,
+            "comment_posted": comment_posted,
             "seo_score": seo_score,
             "refreshed_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         }

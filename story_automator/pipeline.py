@@ -11,7 +11,7 @@ from .schemas import ChannelConfig, StoryProject
 from .script_generator import generate_story_with_gemini, load_story_file, slugify
 from .seo_optimizer import optimize_and_score_metadata, research_topic_seo
 from .video_composer import build_shorts_teaser, compose_full_video
-from .voice_provider import synthesize_scene_audio
+from .voice_provider import synthesize_scene_audio, synthesize_text_audio
 
 
 def load_config(config_path: Optional[Path]) -> ChannelConfig:
@@ -109,6 +109,16 @@ def run_story_pipeline(
     short_mp4: Optional[Path] = None
     if config.video.generate_short:
         print("      Building 9:16 YouTube Short teaser...")
+        short_voice_asset = None
+        short_script = (project.short_hook_narration or "").strip()
+        if short_script:
+            short_voice_asset = synthesize_text_audio(
+                text=short_script,
+                out_path=work_dir / "audio" / "short_hook.mp3",
+                config=config,
+                rate_override="+6%",
+                overwrite=overwrite,
+            )
         short_mp4 = build_shorts_teaser(
             project=project,
             render_infos=render_infos,
@@ -116,6 +126,7 @@ def run_story_pipeline(
             work_dir=work_dir,
             output_dir=project_dir,
             config=config,
+            short_voice_asset=short_voice_asset,
         )
 
     chapters_text = chapters_path.read_text(encoding="utf-8").strip()

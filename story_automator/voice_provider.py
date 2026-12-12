@@ -8,7 +8,7 @@ import os
 import re
 import time
 from pathlib import Path
-from typing import List, Tuple
+from typing import List, Optional, Tuple
 
 import edge_tts
 
@@ -100,11 +100,13 @@ def _synthesize_edge_with_retry(
     text: str,
     output_mp3: Path,
     config: ChannelConfig,
+    rate_override: Optional[str] = None,
 ) -> Tuple[float, List[SubtitleCue]]:
     voices_to_try = [config.voice.edge_voice] + [
         v for v in FALLBACK_EDGE_VOICES if v != config.voice.edge_voice
     ]
     last_error: Exception | None = None
+    effective_rate = rate_override or config.voice.edge_rate
 
     for voice in voices_to_try:
         for attempt in range(3):
@@ -113,7 +115,7 @@ def _synthesize_edge_with_retry(
                     _synthesize_edge_async(
                         text=text,
                         voice=voice,
-                        rate=config.voice.edge_rate,
+                        rate=effective_rate,
                         pitch=config.voice.edge_pitch,
                         output_mp3=output_mp3,
                     )
@@ -206,4 +208,19 @@ def synthesize_scene_audio(
         return out_path, dur, _fallback_cues_from_text(scene.narration, dur)
 
     dur, cues = _synthesize_edge_with_retry(scene.narration, out_path, config)
+    return out_path, dur, cues
+
+
+def synthesize_text_audio(
+    text: str,
+    out_path: Path,
+    config: ChannelConfig,
+    rate_override: Optional[str] = "+6%",
+    overwrite: bool = False,
+) -> Tuple[Path, float, List[SubtitleCue]]:
+    """Synthesize arbitrary spoken narration text (e.g. a dedicated Short script)."""
+    if out_path.exists() and not overwrite:
+        dur = probe_media_duration(out_path)
+        return out_path, dur, _fallback_cues_from_text(text, dur)
+    dur, cues = _synthesize_edge_with_retry(text, out_path, config, rate_override=rate_override)
     return out_path, dur, cues

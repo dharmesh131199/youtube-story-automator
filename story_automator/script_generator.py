@@ -76,9 +76,10 @@ Strict requirements:
 6. Alternate `camera_motion` thoughtfully across scenes using only: "zoom_in", "zoom_out", "pan_left", "pan_right".
 7. Set `slug` to "{story_slug}" and `target_minutes` to {minutes:.1f}.
 8. Search-optimized YouTube packaging:
-   - `title`: Under 68 characters. MUST include the exact searchable topic/person/place name PLUS a compelling curiosity hook (e.g., "Derinkuyu: The Underground City Found Behind a Basement Wall").
-   - `short_title`: Under 52 characters (do NOT include #Shorts). A distinct, punchy curiosity question/hook for the 9:16 Short so it reads naturally on mobile.
-   - `thumbnail_text`: Strictly 2 to 4 punchy uppercase words creating mystery (e.g., "FOUND EMPTY", "72 SECONDS", "115 VANISHED") — never repeat the full title.
+   - `title`: Under 62 characters. MUST lead with the searchable subject/person/place PLUS a high-curiosity open loop (e.g., "Derinkuyu: The Underground City Found Behind a Basement Wall").
+   - `short_title`: 36 to 52 characters (do NOT include #Shorts). MUST include the core searchable subject name PLUS a scroll-stopping hook for mobile.
+   - `short_hook_narration`: Strictly 55 to 75 spoken words (~22-28 seconds) for the standalone 9:16 Short! First 5 words MUST be a shocking fact or question, followed by 2 fast twists, ending with "Watch the full mystery on my channel now."
+   - `thumbnail_text`: Strictly 2 to 4 punchy uppercase words creating urgent curiosity (e.g., "FOUND EMPTY", "72 SECONDS", "115 VANISHED") — never repeat the full title.
    - `engagement_question`: A 1-sentence question for viewers to debate in the comments.
    - Include a keyword-rich SEO `description`, 10-15 relevant `tags` (incorporating the YouTube Autocomplete terms above), and a dramatic `thumbnail_prompt`.
 """.strip()

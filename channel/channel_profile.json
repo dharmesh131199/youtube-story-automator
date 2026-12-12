@@ -11,9 +11,9 @@
   "run_time_local": "00:00",
   "privacy_status": "private",
   "use_scheduled_publish": true,
-  "stagger_publish_hours": [18],
-  "short_stagger_publish_hours": [12],
-  "upload_captions": false,
+  "stagger_publish_hours": [22],
+  "short_stagger_publish_hours": [19],
+  "upload_captions": true,
   "auto_playlist": true,
   "auto_refill_queue": true,
   "min_queue_buffer": 10,
@@ -26,5 +26,5 @@
     "weird history",
     "storytime documentary"
   ],
-  "description_footer": "\n\n---\nSubscribe to Archive of the Unexplained for 5 daily deep-dive stories across maritime mysteries, lost cities, strange science, and unforgettable human survival.\n#UnsolvedMysteries #HistoryStories #Documentary"
+  "description_footer": "\n\n---\nSubscribe to Archive of the Unexplained for daily deep-dive documentaries across maritime mysteries, lost cities, strange science, and unforgettable human survival.\n#UnsolvedMysteries #HistoryStories #Documentary"
 }

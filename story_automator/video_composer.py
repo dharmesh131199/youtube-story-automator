@@ -5,6 +5,7 @@ from __future__ import annotations
 import platform
 import re
 import subprocess
+import textwrap
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass
 from pathlib import Path
@@ -385,35 +386,52 @@ def _render_short_overlay_png(output_path: Path, channel_name: str, hook_headlin
     img = Image.new("RGBA", (w, h), (0, 0, 0, 0))
     draw = ImageDraw.Draw(img)
 
-    f_top = _load_ui_font(20, bold=True)
-    f_hook = _load_ui_font(44, bold=True)
-    f_cta = _load_ui_font(22, bold=True)
+    f_top = _load_ui_font(19, bold=True)
+    f_cta = _load_ui_font(21, bold=True)
 
     # Top badge
     top_txt = channel_name.upper()[:28]
     tb = draw.textbbox((0, 0), top_txt, font=f_top)
-    pw = (tb[2] - tb[0]) + 44
+    pw = (tb[2] - tb[0]) + 40
     px = (w - pw) // 2
-    draw.rounded_rectangle([px, 64, px + pw, 108], radius=22, fill=(10, 14, 22, 195), outline=(224, 168, 68, 210), width=2)
-    draw.text((px + 22, 74), top_txt, font=f_top, fill=(246, 200, 92, 255))
+    draw.rounded_rectangle([px, 56, px + pw, 98], radius=21, fill=(10, 14, 22, 200), outline=(246, 200, 92, 220), width=2)
+    draw.text((px + 20, 66), top_txt, font=f_top, fill=(246, 200, 92, 255))
 
-    # Immediate Frame-1 visual hook headline
-    hook = " ".join((hook_headline or "").upper().split()[:4])
+    # Auto-fitted Frame-1 visual hook headline wrapped safely inside 640px
+    hook = " ".join((hook_headline or "").upper().split()[:5])
     if hook:
-        hb = draw.textbbox((0, 0), hook, font=f_hook)
-        hw = (hb[2] - hb[0]) + 44
-        hx = (w - hw) // 2
-        draw.rounded_rectangle([hx, 134, hx + hw, 204], radius=12, fill=(8, 12, 20, 195))
-        draw.text((hx + 24, 148), hook, font=f_hook, fill=(0, 0, 0, 220))
-        draw.text((hx + 22, 145), hook, font=f_hook, fill=(255, 252, 244, 255))
+        f_hook = _load_ui_font(36, bold=True)
+        lines = textwrap.wrap(hook, width=18)[:2]
+        for sz, wrap_w in ((42, 14), (36, 18), (30, 22)):
+            cand_f = _load_ui_font(sz, bold=True)
+            cand_lines = textwrap.wrap(hook, width=wrap_w)[:2]
+            max_lw = max((draw.textbbox((0, 0), ln, font=cand_f)[2] for ln in cand_lines), default=0)
+            if max_lw <= 600:
+                f_hook = cand_f
+                lines = cand_lines
+                break
 
-    # Bottom CTA pill above YouTube Shorts UI controls
-    cta = "WATCH FULL DOCUMENTARY ON CHANNEL"
+        line_h = int(getattr(f_hook, "size", 36) * 1.22)
+        box_w = min(648, max((draw.textbbox((0, 0), ln, font=f_hook)[2] for ln in lines), default=200) + 48)
+        box_h = len(lines) * line_h + 22
+        hx = (w - box_w) // 2
+        draw.rounded_rectangle([hx, 118, hx + box_w, 118 + box_h], radius=14, fill=(8, 12, 20, 210), outline=(255, 255, 255, 45), width=1)
+        ty = 128
+        for idx, ln in enumerate(lines):
+            lw = draw.textbbox((0, 0), ln, font=f_hook)[2]
+            tx = (w - lw) // 2
+            color = (246, 200, 92, 255) if idx == len(lines) - 1 and len(lines) > 1 else (255, 252, 244, 255)
+            draw.text((tx + 2, ty + 2), ln, font=f_hook, fill=(0, 0, 0, 235))
+            draw.text((tx, ty), ln, font=f_hook, fill=color)
+            ty += line_h
+
+    # Bottom CTA pill safely above YouTube Shorts bottom title/audio bar (y=950..998)
+    cta = "FULL STORY ON MY CHANNEL"
     cb = draw.textbbox((0, 0), cta, font=f_cta)
-    cw = (cb[2] - cb[0]) + 48
+    cw = (cb[2] - cb[0]) + 44
     cx = (w - cw) // 2
-    draw.rounded_rectangle([cx, 1055, cx + cw, 1105], radius=12, fill=(212, 148, 48, 235))
-    draw.text((cx + 24, 1067), cta, font=f_cta, fill=(14, 16, 22, 255))
+    draw.rounded_rectangle([cx, 950, cx + cw, 998], radius=24, fill=(224, 152, 42, 240))
+    draw.text((cx + 22, 962), cta, font=f_cta, fill=(12, 14, 20, 255))
 
     img.save(output_path, format="PNG")
     return output_path
@@ -426,41 +444,68 @@ def build_shorts_teaser(
     work_dir: Path,
     output_dir: Path,
     config: ChannelConfig,
+    short_voice_asset: Optional[Tuple[Path, float, List[Tuple[float, float, str]]]] = None,
 ) -> Path:
-    """Build a vertical 9:16 YouTube Short (25-52s) from the opening hook scenes."""
+    """Build a vertical 9:16 high-retention YouTube Short with rapid multi-scene cuts."""
     aud_seg_dir = work_dir / "audio_segments"
-    use_count = 1
-    if len(render_infos) >= 2 and (render_infos[0].duration_seconds + render_infos[1].duration_seconds) <= 52.0:
-        use_count = 2
-
-    chosen_infos = render_infos[:use_count]
-    short_dur = sum(r.duration_seconds for r in chosen_infos)
-
-    # Build Short SRT directly from the chosen opening scenes
     short_srt_entries: List[str] = []
-    idx = 1
-    cursor = 0.0
-    for info, (_img, _aud, _dur, cues) in zip(chosen_infos, scene_assets[:use_count]):
-        for rel_s, rel_e, txt in cues:
-            abs_s = cursor + rel_s
-            abs_e = min(cursor + info.duration_seconds - 0.05, cursor + rel_e)
+
+    if short_voice_asset is not None:
+        voice_path, raw_dur, cues = short_voice_asset
+        short_dur = min(38.0, raw_dur + 0.4)
+        for i, (rel_s, rel_e, txt) in enumerate(cues, start=1):
+            abs_s = max(0.0, rel_s)
+            abs_e = min(short_dur - 0.05, rel_e)
             if abs_e <= abs_s:
-                abs_e = abs_s + 1.4
+                abs_e = min(short_dur - 0.02, abs_s + 1.2)
             short_srt_entries.append(
-                f"{idx}\n{format_srt_timestamp(abs_s)} --> {format_srt_timestamp(abs_e)}\n{txt.strip()}\n"
+                f"{i}\n{format_srt_timestamp(abs_s)} --> {format_srt_timestamp(abs_e)}\n{txt.strip()}\n"
             )
-            idx += 1
-        cursor += info.duration_seconds
+        merged_short_aud = aud_seg_dir / "short_voice_padded.m4a"
+        _pad_scene_audio(voice_path, merged_short_aud, short_dur)
+        aud_list = work_dir / "short_aud_concat.txt"
+        aud_list.write_text(f"file '{merged_short_aud.resolve().as_posix()}'\n", encoding="utf-8")
+    else:
+        use_count = 1
+        if len(render_infos) >= 2 and (render_infos[0].duration_seconds + render_infos[1].duration_seconds) <= 52.0:
+            use_count = 2
+
+        chosen_infos = render_infos[:use_count]
+        short_dur = sum(r.duration_seconds for r in chosen_infos)
+
+        idx = 1
+        cursor = 0.0
+        for info, (_img, _aud, _dur, cues) in zip(chosen_infos, scene_assets[:use_count]):
+            for rel_s, rel_e, txt in cues:
+                abs_s = cursor + rel_s
+                abs_e = min(cursor + info.duration_seconds - 0.05, cursor + rel_e)
+                if abs_e <= abs_s:
+                    abs_e = abs_s + 1.4
+                short_srt_entries.append(
+                    f"{idx}\n{format_srt_timestamp(abs_s)} --> {format_srt_timestamp(abs_e)}\n{txt.strip()}\n"
+                )
+                idx += 1
+            cursor += info.duration_seconds
+
+        aud_list = work_dir / "short_aud_concat.txt"
+        aud_list.write_text(
+            "\n".join(
+                f"file '{(aud_seg_dir / f'seg_{r.scene_number:02d}.m4a').resolve().as_posix()}'"
+                for r in chosen_infos
+            )
+            + "\n",
+            encoding="utf-8",
+        )
 
     short_srt = work_dir / "short_subtitles.srt"
     short_srt.write_text("\n".join(short_srt_entries), encoding="utf-8")
 
-    # Fast-cut visual montage across up to 6 animated scenes (5-7s per cut) for high Shorts retention
-    n_cuts = max(1, min(6, len(render_infos)))
+    # Fast-cut visual montage across up to 8 animated scenes (~3-4s per cut) for high Shorts retention
+    n_cuts = max(1, min(8, len(render_infos)))
     cut_dur = short_dur / n_cuts
     vid_lines: List[str] = []
     for r in render_infos[:n_cuts]:
-        start_t = min(4.6, max(0.0, r.duration_seconds - cut_dur - 0.2))
+        start_t = min(3.5, max(0.0, r.duration_seconds - cut_dur - 0.2))
         end_t = min(r.duration_seconds, start_t + cut_dur)
         vid_lines.append(f"file '{r.clip_path.resolve().as_posix()}'")
         vid_lines.append(f"inpoint {start_t:.3f}")
@@ -468,15 +513,6 @@ def build_shorts_teaser(
 
     vid_list = work_dir / "short_vid_concat.txt"
     vid_list.write_text("\n".join(vid_lines) + "\n", encoding="utf-8")
-    aud_list = work_dir / "short_aud_concat.txt"
-    aud_list.write_text(
-        "\n".join(
-            f"file '{(aud_seg_dir / f'seg_{r.scene_number:02d}.m4a').resolve().as_posix()}'"
-            for r in chosen_infos
-        )
-        + "\n",
-        encoding="utf-8",
-    )
 
     hook_txt = project.thumbnail_text or project.scenes[0].chapter_title
     hud_png = _render_short_overlay_png(work_dir / "fx_assets" / "short_hud.png", config.channel_name, hook_txt)
@@ -485,9 +521,9 @@ def build_shorts_teaser(
 
     font_name = "Segoe UI" if platform.system() == "Windows" else "DejaVu Sans"
     sub_style = (
-        f"FontName={font_name},FontSize=13,Bold=1,Alignment=2,"
+        f"FontName={font_name},FontSize=14,Bold=1,Alignment=2,"
         "PrimaryColour=&H00FFFFFF,OutlineColour=&H00000000,"
-        "BackColour=&H99000000,BorderStyle=4,Outline=1,Shadow=0,MarginV=92"
+        "BackColour=&H99000000,BorderStyle=4,Outline=1,Shadow=0,MarginV=122"
     )
 
     cmd = [

@@ -329,10 +329,10 @@ def resolve_scene_images(
 
 
 MOOD_BADGES = {
-    "mystery": ("TRUE MYSTERY", (212, 148, 48)),
-    "history": ("LOST HISTORY", (196, 132, 62)),
-    "scifi": ("SCIENCE ENIGMA", (78, 158, 214)),
-    "calm": ("TRUE SURVIVAL", (76, 170, 128)),
+    "mystery": ("TRUE MYSTERY", (216, 44, 44), (255, 255, 255)),
+    "history": ("LOST HISTORY", (232, 152, 34), (14, 14, 18)),
+    "scifi": ("SCIENCE ENIGMA", (42, 156, 224), (255, 255, 255)),
+    "calm": ("TRUE SURVIVAL", (46, 178, 120), (12, 16, 18)),
 }
 
 
@@ -348,7 +348,7 @@ def create_youtube_thumbnail(
     custom_thumbnail: Optional[Path] = None,
     mood: str = "mystery",
 ) -> Path:
-    """Create a high-CTR 1280x720 YouTube thumbnail with dramatic mood and 2-4 word hook."""
+    """Create a high-CTR 1280x720 YouTube thumbnail with high contrast, crisp stroke text, and moody vignette."""
     output_path.parent.mkdir(parents=True, exist_ok=True)
     src = custom_thumbnail if (custom_thumbnail and custom_thumbnail.exists()) else hero_image_path
 
@@ -361,34 +361,39 @@ def create_youtube_thumbnail(
         top = (resized.height - target_h) // 2
         canvas = resized.crop((left, top, left + target_w, top + target_h))
 
-    # Cinematic moody documentary grading so daylight archival photos still pop
-    canvas = ImageEnhance.Brightness(canvas).enhance(0.84)
-    canvas = ImageEnhance.Contrast(canvas).enhance(1.24)
-    canvas = ImageEnhance.Color(canvas).enhance(0.90)
+    # Vibrant documentary color & contrast punch for small mobile feed legibility
+    canvas = ImageEnhance.Brightness(canvas).enhance(0.92)
+    canvas = ImageEnhance.Contrast(canvas).enhance(1.32)
+    canvas = ImageEnhance.Color(canvas).enhance(1.18)
+    canvas = ImageEnhance.Sharpness(canvas).enhance(1.25)
 
     overlay = Image.new("RGBA", (1280, 720), (0, 0, 0, 0))
     odraw = ImageDraw.Draw(overlay)
-    # Deep cinematic gradient at bottom for bold hook readability
-    for y in range(260, 720):
-        alpha = int(235 * ((y - 260) / 460) ** 1.15)
-        odraw.line([(0, y), (1280, y)], fill=(6, 9, 15, alpha))
+    # Subtle dark scrim focused in lower 45% so upper visual subject stays bright & clear
+    for y in range(380, 720):
+        alpha = int(240 * ((y - 380) / 340) ** 1.1)
+        odraw.line([(0, y), (1280, y)], fill=(6, 8, 14, alpha))
+    # Faint top-left dark vignette behind badge
+    for y in range(0, 150):
+        alpha = int(110 * (1.0 - y / 150))
+        odraw.line([(0, y), (520, y)], fill=(6, 8, 14, alpha))
 
     composed = Image.alpha_composite(canvas.convert("RGBA"), overlay).convert("RGB")
     draw = ImageDraw.Draw(composed)
     badge_font = _load_font(28, bold=True)
 
-    badge_text, badge_color = MOOD_BADGES.get(mood, MOOD_BADGES["mystery"])
+    badge_text, badge_color, badge_fg = MOOD_BADGES.get(mood, MOOD_BADGES["mystery"])
     bb = draw.textbbox((0, 0), badge_text, font=badge_font)
     bw = (bb[2] - bb[0]) + 44
-    draw.rounded_rectangle([54, 48, 54 + bw, 100], radius=8, fill=badge_color)
-    draw.text((76, 59), badge_text, font=badge_font, fill=(14, 14, 18))
+    draw.rounded_rectangle([54, 46, 54 + bw, 100], radius=10, fill=badge_color)
+    draw.text((76, 57), badge_text, font=badge_font, fill=badge_fg)
 
     hook_raw = (project.thumbnail_text or "").strip() or _default_thumb_hook(project.title)
     hook_text = " ".join(hook_raw.upper().split()[:4])
 
     title_font = _load_font(86, bold=True)
     lines = textwrap.wrap(hook_text, width=16)
-    for font_size, wrap_w in ((92, 14), (80, 17), (68, 21)):
+    for font_size, wrap_w in ((98, 13), (84, 17), (72, 21)):
         cand_font = _load_font(font_size, bold=True)
         cand_lines = textwrap.wrap(hook_text, width=wrap_w)
         if len(cand_lines) <= 2:
@@ -396,12 +401,18 @@ def create_youtube_thumbnail(
             lines = cand_lines
             break
 
-    line_h = int(title_font.size * 1.12) if hasattr(title_font, "size") else 94
-    y_pos = 720 - 54 - len(lines) * line_h
+    line_h = int(title_font.size * 1.12) if hasattr(title_font, "size") else 96
+    y_pos = 720 - 52 - len(lines) * line_h
     for idx, line in enumerate(lines[:2]):
-        color = (246, 200, 92) if idx == len(lines[:2]) - 1 and len(lines[:2]) > 1 else (255, 252, 244)
-        draw.text((60, y_pos + 5), line, font=title_font, fill=(0, 0, 0))
-        draw.text((54, y_pos), line, font=title_font, fill=color)
+        color = (255, 208, 64) if idx == len(lines[:2]) - 1 and len(lines[:2]) > 1 else (255, 255, 255)
+        draw.text(
+            (54, y_pos),
+            line,
+            font=title_font,
+            fill=color,
+            stroke_width=6,
+            stroke_fill=(8, 10, 14),
+        )
         y_pos += line_h
 
     composed.save(output_path, format="PNG")

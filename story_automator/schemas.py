@@ -105,6 +105,10 @@ class StoryProject(BaseModel):
         default=None,
         description="Punchy scroll-stopping title under 52 chars for the paired #Shorts teaser (distinct from main title).",
     )
+    short_hook_narration: Optional[str] = Field(
+        default=None,
+        description="High-retention 55-75 word (~22-30s) spoken script specifically for the 9:16 Short with an instant hook, rapid twist, and CTA to watch the full video.",
+    )
     thumbnail_text: Optional[str] = Field(
         default=None,
         description="2 to 4 bold uppercase words for the thumbnail hook (do NOT repeat the full title).",

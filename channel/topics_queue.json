@@ -105,6 +105,41 @@
     "mood": "calm"
   },
   {
+    "topic": "The 1948 Taman Shud Case: The Unbreakable Cipher Found in a Dead Man's Pocket",
+    "slug": "taman-shud-somerton-cipher-1948",
+    "target_minutes": 6.0,
+    "tone": "investigative mystery",
+    "mood": "mystery"
+  },
+  {
+    "topic": "The 1953 Felix Moncla Vanishing: The Fighter Jet That Chased a Radar Echo and Disappeared",
+    "slug": "felix-moncla-kinross-1953",
+    "target_minutes": 6.0,
+    "tone": "declassified aviation mystery",
+    "mood": "scifi"
+  },
+  {
+    "topic": "The Flannan Isles Keepers: Three Lighthouse Men Who Vanished With Clocks Stopped Inside",
+    "slug": "flannan-isles-lighthouse-1900",
+    "target_minutes": 6.0,
+    "tone": "eerie maritime documentary",
+    "mood": "mystery"
+  },
+  {
+    "topic": "Jose Salvador Alvarenga: 438 Days Lost Adrift Across the Pacific in a Tiny Fishing Boat",
+    "slug": "alvarenga-438-days-pacific",
+    "target_minutes": 6.5,
+    "tone": "true ocean survival documentary",
+    "mood": "calm"
+  },
+  {
+    "topic": "The 1966 Lead Masks Case: Two Engineers Found on a Rainy Hilltop Wearing Copper Eye Masks",
+    "slug": "lead-masks-case-1966",
+    "target_minutes": 6.0,
+    "tone": "bizarre historical investigation",
+    "mood": "mystery"
+  },
+  {
     "topic": "The Voynich Manuscript: Six Centuries of Cipher Experts Defeated by One Book",
     "slug": "voynich-manuscript-cipher",
     "target_minutes": 6.5,

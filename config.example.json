@@ -10,7 +10,7 @@
     "crf": 22,
     "scene_pause_seconds": 0.6,
     "crossfade_seconds": 0.5,
-    "ken_burns_zoom": 1.08,
+    "ken_burns_zoom": 1.10,
     "burn_subtitles": true,
     "chapter_cards": true,
     "generate_short": true,
@@ -23,7 +23,7 @@
   "voice": {
     "provider": "edge-tts",
     "edge_voice": "en-US-BrianNeural",
-    "edge_rate": "-4%",
+    "edge_rate": "+2%",
     "edge_pitch": "-2Hz",
     "gemini_model": "gemini-3.8-flash-tts",
     "gemini_voice": "Charon",

@@ -304,3 +304,32 @@ def upload_video_package(
         "publish_at": publish_at_iso,
         "playlist_id": playlist_id,
     }
+
+
+def post_engagement_comment(
+    youtube,
+    video_id: str,
+    comment_text: str,
+) -> bool:
+    """Post an engagement discussion comment on a public video (youtube.force-ssl scope)."""
+    text = comment_text.strip()
+    if not text:
+        return False
+    try:
+        youtube.commentThreads().insert(
+            part="snippet",
+            body={
+                "snippet": {
+                    "videoId": video_id,
+                    "topLevelComment": {
+                        "snippet": {
+                            "textOriginal": text[:2000],
+                        }
+                    },
+                }
+            },
+        ).execute()
+        return True
+    except HttpError as err:
+        print(f"   Comment post skipped for {video_id} ({err.resp.status})")
+        return False
