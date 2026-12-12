@@ -1,0 +1,80 @@
+name: Sunday Existing-Video SEO Refresh
+
+on:
+  schedule:
+    # 04:00 UTC Sunday = 09:30 AM IST Sunday (separated from 00:00 IST daily upload run)
+    - cron: "0 4 * * 0"
+  workflow_dispatch:
+    inputs:
+      max_videos:
+        description: "Maximum existing low-view videos to optimize"
+        required: false
+        default: "5"
+      max_views:
+        description: "Only optimize public videos with views <= this threshold"
+        required: false
+        default: "100"
+      dry_run:
+        description: "Preview eligible videos without modifying YouTube"
+        type: boolean
+        required: false
+        default: false
+
+permissions:
+  contents: write
+
+jobs:
+  sunday-seo-refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      TZ: Asia/Kolkata
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      YOUTUBE_CLIENT_SECRET_JSON: ${{ secrets.YOUTUBE_CLIENT_SECRET_JSON }}
+      YOUTUBE_TOKEN_JSON: ${{ secrets.YOUTUBE_TOKEN_JSON }}
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+
+      - name: Install system fonts and dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends fonts-dejavu-core
+          pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Preflight check
+        run: |
+          python - << 'PY'
+          import os, sys
+          missing = [k for k in ("GEMINI_API_KEY", "YOUTUBE_CLIENT_SECRET_JSON", "YOUTUBE_TOKEN_JSON") if not os.environ.get(k, "").strip()]
+          if missing:
+              print("ERROR: Missing GitHub Repository Secrets:", ", ".join(missing))
+              sys.exit(1)
+          PY
+
+      - name: Refresh SEO on existing low-view videos
+        run: |
+          ARGS="--profile-file channel/channel_profile.json --refresh-history-file channel/seo_refresh_history.json --credentials-dir credentials --max-videos ${{ github.event.inputs.max_videos || '5' }} --max-views ${{ github.event.inputs.max_views || '100' }}"
+          if [ "${{ github.event.inputs.dry_run }}" = "true" ]; then
+            ARGS="$ARGS --dry-run"
+          fi
+          python -u -m story_automator sunday-refresh $ARGS
+
+      - name: Persist SEO refresh history
+        if: ${{ github.event.inputs.dry_run != 'true' }}
+        run: |
+          git config user.name "youtube-story-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add channel/seo_refresh_history.json
+          if ! git diff --cached --quiet; then
+            git commit -m "chore: record weekly Sunday SEO refresh [skip ci]"
+            git push
+          fi

@@ -13,6 +13,7 @@ import edge_tts
 from .daily_scheduler import run_daily_batch
 from .pipeline import load_config, run_story_pipeline
 from .schemas import StoryProject, StoryScene, TopicItem
+from .sunday_seo_refresh import run_sunday_seo_refresh
 from .youtube_uploader import (
     authenticate_profile,
     get_authenticated_channel_info,
@@ -178,6 +179,22 @@ def _cmd_daily_run(args: argparse.Namespace) -> int:
     return 0
 
 
+def _cmd_sunday_refresh(args: argparse.Namespace) -> int:
+    results = run_sunday_seo_refresh(
+        profile_path=Path(args.profile_file),
+        refresh_history_path=Path(args.refresh_history_file),
+        credentials_root=Path(args.credentials_dir),
+        max_videos=args.max_videos,
+        max_views_threshold=args.max_views,
+        min_age_hours=args.min_age_hours,
+        cooldown_days=args.cooldown_days,
+        refresh_thumbnails=not args.no_thumbnails,
+        dry_run=args.dry_run,
+    )
+    print(json.dumps(results, indent=2))
+    return 0
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="story_automator",
@@ -266,6 +283,21 @@ def build_parser() -> argparse.ArgumentParser:
     p_daily.add_argument("--no-upload", action="store_true", help="Render videos only without uploading.")
     p_daily.add_argument("--dry-run", action="store_true", help="Preview the 5 scheduled slots without rendering.")
     p_daily.set_defaults(func=_cmd_daily_run)
+
+    p_sun = sub.add_parser(
+        "sunday-refresh",
+        help="Refresh title, description, tags, and thumbnail SEO on existing low-view videos (no new uploads).",
+    )
+    p_sun.add_argument("--profile-file", default="channel/channel_profile.json")
+    p_sun.add_argument("--refresh-history-file", default="channel/seo_refresh_history.json")
+    p_sun.add_argument("--credentials-dir", default="credentials")
+    p_sun.add_argument("--max-videos", type=int, default=5, help="Max existing videos to optimize per run.")
+    p_sun.add_argument("--max-views", type=int, default=100, help="Only refresh videos at or below this view count.")
+    p_sun.add_argument("--min-age-hours", type=int, default=48, help="Skip videos newer than this many hours.")
+    p_sun.add_argument("--cooldown-days", type=int, default=14, help="Skip videos already refreshed within this window.")
+    p_sun.add_argument("--no-thumbnails", action="store_true", help="Only update title/description/tags SEO.")
+    p_sun.add_argument("--dry-run", action="store_true", help="Preview eligible low-view videos without updating.")
+    p_sun.set_defaults(func=_cmd_sunday_refresh)
 
     return parser
 
