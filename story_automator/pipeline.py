@@ -9,6 +9,7 @@ from typing import Optional
 from .image_provider import create_youtube_thumbnail, resolve_scene_images
 from .schemas import ChannelConfig, StoryProject
 from .script_generator import generate_story_with_gemini, load_story_file, slugify
+from .seo_optimizer import optimize_and_score_metadata, research_topic_seo
 from .video_composer import build_shorts_teaser, compose_full_video
 from .voice_provider import synthesize_scene_audio
 
@@ -118,19 +119,30 @@ def run_story_pipeline(
         )
 
     chapters_text = chapters_path.read_text(encoding="utf-8").strip()
-    full_description = f"{project.description.strip()}\n\nChapters:\n{chapters_text}\n"
+    raw_description = f"{project.description.strip()}\n\nChapters:\n{chapters_text}\n"
+    research = research_topic_seo(project.title)
+    opt_title, opt_desc, opt_tags, seo_score, seo_notes = optimize_and_score_metadata(
+        title=project.title,
+        description=raw_description,
+        tags=project.tags,
+        research=research,
+        engagement_question=project.engagement_question or "",
+    )
+    print(f"      vidIQ-style SEO Score: {seo_score}/100" + (f" (notes: {', '.join(seo_notes)})" if seo_notes else ""))
     total_video_seconds = sum(r.duration_seconds for r in render_infos)
 
     metadata = {
-        "title": project.title,
+        "title": opt_title,
         "short_title": project.short_title,
         "slug": project.slug,
         "mood": config.audio_bed.mood,
+        "seo_score": seo_score,
+        "seo_keywords": research.autocomplete_keywords[:10],
         "duration_seconds": round(total_video_seconds, 2),
         "duration_formatted": f"{int(total_video_seconds // 60):02d}:{int(total_video_seconds % 60):02d}",
         "scene_count": len(render_infos),
-        "description": full_description,
-        "tags": project.tags,
+        "description": opt_desc,
+        "tags": opt_tags,
         "video_file": str(final_mp4.resolve()),
         "short_video_file": str(short_mp4.resolve()) if short_mp4 else None,
         "thumbnail_file": str(thumb_path.resolve()),

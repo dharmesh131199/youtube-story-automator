@@ -455,12 +455,19 @@ def build_shorts_teaser(
     short_srt = work_dir / "short_subtitles.srt"
     short_srt.write_text("\n".join(short_srt_entries), encoding="utf-8")
 
-    # Concat chosen video & audio clips
+    # Fast-cut visual montage across up to 6 animated scenes (5-7s per cut) for high Shorts retention
+    n_cuts = max(1, min(6, len(render_infos)))
+    cut_dur = short_dur / n_cuts
+    vid_lines: List[str] = []
+    for r in render_infos[:n_cuts]:
+        start_t = min(4.6, max(0.0, r.duration_seconds - cut_dur - 0.2))
+        end_t = min(r.duration_seconds, start_t + cut_dur)
+        vid_lines.append(f"file '{r.clip_path.resolve().as_posix()}'")
+        vid_lines.append(f"inpoint {start_t:.3f}")
+        vid_lines.append(f"outpoint {end_t:.3f}")
+
     vid_list = work_dir / "short_vid_concat.txt"
-    vid_list.write_text(
-        "\n".join(f"file '{r.clip_path.resolve().as_posix()}'" for r in chosen_infos) + "\n",
-        encoding="utf-8",
-    )
+    vid_list.write_text("\n".join(vid_lines) + "\n", encoding="utf-8")
     aud_list = work_dir / "short_aud_concat.txt"
     aud_list.write_text(
         "\n".join(

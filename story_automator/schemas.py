@@ -113,6 +113,10 @@ class StoryProject(BaseModel):
     description: str
     tags: List[str]
     thumbnail_prompt: str
+    engagement_question: Optional[str] = Field(
+        default=None,
+        description="Short thought-provoking question for viewers to answer in comments.",
+    )
     target_minutes: float = 6.0
     scenes: List[StoryScene]
 

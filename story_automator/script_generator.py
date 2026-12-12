@@ -9,6 +9,7 @@ from pathlib import Path
 from typing import Optional
 
 from .schemas import ChannelConfig, StoryProject
+from .seo_optimizer import research_topic_seo
 
 
 def slugify(text: str) -> str:
@@ -44,11 +45,20 @@ def generate_story_with_gemini(
     words_per_scene = max(48, min(68, target_words // scene_count))
     story_tone = tone or config.script.tone
     story_slug = slug or slugify(topic)
+    research = research_topic_seo(topic)
+    kw_block = ", ".join(research.autocomplete_keywords[:8]) or topic
+    comp_block = "\n".join(f"   - {t}" for t in research.competitor_titles) or "   - (none sampled)"
 
     prompt = f"""
 You are an elite documentary & narrative YouTube scriptwriter for the channel "{config.channel_name}".
 Write a gripping, immersive, completely original {minutes:.1f}-minute narrative story script about:
 TOPIC: {topic}
+
+Real YouTube Search Autocomplete keywords viewers type:
+{kw_block}
+
+Top existing YouTube titles for benchmark inspiration (make yours sharper & more clickable):
+{comp_block}
 
 Target audience: {config.script.audience}
 Narrative tone: {story_tone}
@@ -69,7 +79,8 @@ Strict requirements:
    - `title`: Under 68 characters. MUST include the exact searchable topic/person/place name PLUS a compelling curiosity hook (e.g., "Derinkuyu: The Underground City Found Behind a Basement Wall").
    - `short_title`: Under 52 characters (do NOT include #Shorts). A distinct, punchy curiosity question/hook for the 9:16 Short so it reads naturally on mobile.
    - `thumbnail_text`: Strictly 2 to 4 punchy uppercase words creating mystery (e.g., "FOUND EMPTY", "72 SECONDS", "115 VANISHED") — never repeat the full title.
-   - Include a keyword-rich SEO `description`, 8-12 relevant `tags`, and a dramatic `thumbnail_prompt`.
+   - `engagement_question`: A 1-sentence question for viewers to debate in the comments.
+   - Include a keyword-rich SEO `description`, 10-15 relevant `tags` (incorporating the YouTube Autocomplete terms above), and a dramatic `thumbnail_prompt`.
 """.strip()
 
     from google import genai
