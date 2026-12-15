@@ -62,16 +62,26 @@ def format_youtube_timestamp(seconds: float) -> str:
     return f"{minutes:02d}:{secs:02d}"
 
 
-def _pad_scene_audio(audio_path: Path, out_audio: Path, target_dur: float) -> Path:
+def _pad_scene_audio(
+    audio_path: Path,
+    out_audio: Path,
+    target_dur: float,
+    trim_leading_silence: bool = False,
+) -> Path:
     """Pad/trim a single scene voiceover segment to exact target_dur in consistent stereo AAC."""
     out_audio.parent.mkdir(parents=True, exist_ok=True)
+    lead_filter = (
+        "silenceremove=start_periods=1:start_duration=0.02:start_threshold=-42dB,"
+        if trim_leading_silence
+        else ""
+    )
     cmd = [
         get_ffmpeg_exe(),
         "-y",
         "-i",
         str(audio_path.resolve()),
         "-af",
-        f"aresample=44100,aformat=channel_layouts=stereo,apad=pad_dur=2.0,atrim=0:{target_dur:.3f}",
+        f"{lead_filter}aresample=44100,aformat=channel_layouts=stereo,apad=pad_dur=2.0,atrim=0:{target_dur:.3f}",
         "-c:a",
         "aac",
         "-b:a",
@@ -462,7 +472,8 @@ def build_shorts_teaser(
                 f"{i}\n{format_srt_timestamp(abs_s)} --> {format_srt_timestamp(abs_e)}\n{txt.strip()}\n"
             )
         merged_short_aud = aud_seg_dir / "short_voice_padded.m4a"
-        _pad_scene_audio(voice_path, merged_short_aud, short_dur)
+        # Trim dead leading silence so the hook speaks immediately on Frame 1 (<0.05s)
+        _pad_scene_audio(voice_path, merged_short_aud, short_dur, trim_leading_silence=True)
         aud_list = work_dir / "short_aud_concat.txt"
         aud_list.write_text(f"file '{merged_short_aud.resolve().as_posix()}'\n", encoding="utf-8")
     else:
@@ -500,13 +511,21 @@ def build_shorts_teaser(
     short_srt = work_dir / "short_subtitles.srt"
     short_srt.write_text("\n".join(short_srt_entries), encoding="utf-8")
 
-    # Fast-cut visual montage across up to 8 animated scenes (~3-4s per cut) for high Shorts retention
+    # Front-loaded fast cuts in the first 4.5s (where Stayed-to-watch % is decided)
     n_cuts = max(1, min(8, len(render_infos)))
-    cut_dur = short_dur / n_cuts
+    cut_durations: List[float] = []
+    if n_cuts >= 4 and short_dur >= 12.0:
+        front_cuts = [1.4, 1.6, 1.8]
+        rem_dur = max(2.0, short_dur - sum(front_cuts))
+        tail_dur = rem_dur / (n_cuts - len(front_cuts))
+        cut_durations = front_cuts + [tail_dur] * (n_cuts - len(front_cuts))
+    else:
+        cut_durations = [short_dur / n_cuts] * n_cuts
+
     vid_lines: List[str] = []
-    for r in render_infos[:n_cuts]:
-        start_t = min(3.5, max(0.0, r.duration_seconds - cut_dur - 0.2))
-        end_t = min(r.duration_seconds, start_t + cut_dur)
+    for r, cdur in zip(render_infos[:n_cuts], cut_durations):
+        start_t = min(3.5, max(0.0, r.duration_seconds - cdur - 0.2))
+        end_t = min(r.duration_seconds, start_t + cdur)
         vid_lines.append(f"file '{r.clip_path.resolve().as_posix()}'")
         vid_lines.append(f"inpoint {start_t:.3f}")
         vid_lines.append(f"outpoint {end_t:.3f}")
@@ -521,9 +540,9 @@ def build_shorts_teaser(
 
     font_name = "Segoe UI" if platform.system() == "Windows" else "DejaVu Sans"
     sub_style = (
-        f"FontName={font_name},FontSize=14,Bold=1,Alignment=2,"
+        f"FontName={font_name},FontSize=17,Bold=1,Alignment=2,"
         "PrimaryColour=&H00FFFFFF,OutlineColour=&H00000000,"
-        "BackColour=&H99000000,BorderStyle=4,Outline=1,Shadow=0,MarginV=122"
+        "BackColour=&H00000000,BorderStyle=1,Outline=2,Shadow=1,MarginV=84"
     )
 
     cmd = [

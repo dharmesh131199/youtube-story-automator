@@ -117,6 +117,7 @@ def run_story_pipeline(
                 out_path=work_dir / "audio" / "short_hook.mp3",
                 config=config,
                 rate_override="+6%",
+                max_words=3,
                 overwrite=overwrite,
             )
         short_mp4 = build_shorts_teaser(

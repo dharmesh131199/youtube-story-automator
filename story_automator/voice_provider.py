@@ -50,7 +50,11 @@ def _split_caption_chunks(text: str, start: float, end: float, max_words: int = 
     return cues
 
 
-def _fallback_cues_from_text(text: str, duration: float) -> List[SubtitleCue]:
+def _fallback_cues_from_text(
+    text: str,
+    duration: float,
+    max_words: int = 10,
+) -> List[SubtitleCue]:
     """Proportionally time sentence chunks across the audio duration if no boundary events arrived."""
     sentences = [s.strip() for s in re.split(r"(?<=[.!?])\s+", text.strip()) if s.strip()]
     if not sentences:
@@ -60,7 +64,7 @@ def _fallback_cues_from_text(text: str, duration: float) -> List[SubtitleCue]:
     cursor = 0.0
     for sent in sentences:
         seg_dur = duration * (len(sent) / max(1, total_chars))
-        cues.extend(_split_caption_chunks(sent, cursor, cursor + seg_dur))
+        cues.extend(_split_caption_chunks(sent, cursor, cursor + seg_dur, max_words=max_words))
         cursor += seg_dur
     return cues
 
@@ -71,6 +75,7 @@ async def _synthesize_edge_async(
     rate: str,
     pitch: str,
     output_mp3: Path,
+    max_words: int = 10,
 ) -> List[SubtitleCue]:
     communicate = edge_tts.Communicate(text=text, voice=voice, rate=rate, pitch=pitch)
     audio_bytes = bytearray()
@@ -92,7 +97,7 @@ async def _synthesize_edge_async(
 
     cues: List[SubtitleCue] = []
     for s, e, txt in raw_cues:
-        cues.extend(_split_caption_chunks(txt, s, e))
+        cues.extend(_split_caption_chunks(txt, s, e, max_words=max_words))
     return cues
 
 
@@ -101,6 +106,7 @@ def _synthesize_edge_with_retry(
     output_mp3: Path,
     config: ChannelConfig,
     rate_override: Optional[str] = None,
+    max_words: int = 10,
 ) -> Tuple[float, List[SubtitleCue]]:
     voices_to_try = [config.voice.edge_voice] + [
         v for v in FALLBACK_EDGE_VOICES if v != config.voice.edge_voice
@@ -118,11 +124,12 @@ def _synthesize_edge_with_retry(
                         rate=effective_rate,
                         pitch=config.voice.edge_pitch,
                         output_mp3=output_mp3,
+                        max_words=max_words,
                     )
                 )
                 dur = probe_media_duration(output_mp3)
                 if not cues:
-                    cues = _fallback_cues_from_text(text, dur)
+                    cues = _fallback_cues_from_text(text, dur, max_words=max_words)
                 return dur, cues
             except Exception as exc:
                 last_error = exc
@@ -216,11 +223,14 @@ def synthesize_text_audio(
     out_path: Path,
     config: ChannelConfig,
     rate_override: Optional[str] = "+6%",
+    max_words: int = 3,
     overwrite: bool = False,
 ) -> Tuple[Path, float, List[SubtitleCue]]:
     """Synthesize arbitrary spoken narration text (e.g. a dedicated Short script)."""
     if out_path.exists() and not overwrite:
         dur = probe_media_duration(out_path)
-        return out_path, dur, _fallback_cues_from_text(text, dur)
-    dur, cues = _synthesize_edge_with_retry(text, out_path, config, rate_override=rate_override)
+        return out_path, dur, _fallback_cues_from_text(text, dur, max_words=max_words)
+    dur, cues = _synthesize_edge_with_retry(
+        text, out_path, config, rate_override=rate_override, max_words=max_words
+    )
     return out_path, dur, cues

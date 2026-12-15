@@ -66,7 +66,7 @@ Narrative tone: {story_tone}
 Strict requirements:
 1. Total spoken word count across all scenes MUST stay between {int(target_words * 0.9)} and {int(target_words * 1.05)} words (~{minutes:.1f} minutes). Do NOT exceed {int(target_words * 1.1)} total spoken words.
 2. Break the story into exactly {scene_count} sequential scenes, with {words_per_scene - 8} to {words_per_scene + 8} spoken words per scene (concise, punchy 2-4 sentence paragraphs).
-3. Scene 1 MUST open with a high-retention cold-open hook in the first two sentences.
+3. Scene 1 MUST open in sentence 1 with the single weirdest physical clue or contradiction (NEVER start with a dry date/year textbook intro like "In 1872..."). Keep viewers locked past 0:30.
 4. Write natural, vivid spoken prose with rhythmic pacing (no stage directions, no "[pause]" brackets, no bullet points, no markdown inside narration).
 5. Each scene needs:
    - `image_prompt`: a richly detailed 16:9 visual prompt for keyframe art (setting, lighting, composition, mood — no text/letters).
@@ -78,7 +78,7 @@ Strict requirements:
 8. Search-optimized YouTube packaging:
    - `title`: Under 62 characters. MUST lead with the searchable subject/person/place PLUS a high-curiosity open loop (e.g., "Derinkuyu: The Underground City Found Behind a Basement Wall").
    - `short_title`: 36 to 52 characters (do NOT include #Shorts). MUST include the core searchable subject name PLUS a scroll-stopping hook for mobile.
-   - `short_hook_narration`: Strictly 55 to 75 spoken words (~22-28 seconds) for the standalone 9:16 Short! First 5 words MUST be a shocking fact or question, followed by 2 fast twists, ending with "Watch the full mystery on my channel now."
+   - `short_hook_narration`: Strictly 55 to 70 spoken words (~18-24 seconds) engineered for 80%+ Shorts Stayed-to-watch retention! First sentence MUST be 6-10 jarring words with an immediate visual contradiction (NEVER start with a date, year, or slow intro like "In 1948..."). Follow with 2 rapid twists, ending with "Watch the full mystery on my channel now."
    - `thumbnail_text`: Strictly 2 to 4 punchy uppercase words creating urgent curiosity (e.g., "FOUND EMPTY", "72 SECONDS", "115 VANISHED") — never repeat the full title.
    - `engagement_question`: A 1-sentence question for viewers to debate in the comments.
    - Include a keyword-rich SEO `description`, 10-15 relevant `tags` (incorporating the YouTube Autocomplete terms above), and a dramatic `thumbnail_prompt`.

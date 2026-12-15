@@ -2,8 +2,8 @@ name: Midnight YouTube Story Batch
 
 on:
   schedule:
-    # 18:30 UTC = 00:00 (Midnight) IST (+05:30). Adjust if using another timezone.
-    - cron: "30 18 * * *"
+    # Off-peak minute avoids GitHub Actions :00/:30 UTC runner congestion spikes (23:47 IST = 18:17 UTC)
+    - cron: "17 18 * * *"
   workflow_dispatch:
     inputs:
       count:
