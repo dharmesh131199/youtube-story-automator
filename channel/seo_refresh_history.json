@@ -1,1 +1,266 @@
-[]
+[
+  {
+    "video_id": "Nu9ExuDT1s4",
+    "is_short": false,
+    "views_before": 0,
+    "old_title": "The Mary Celeste: The Ghost Ship Found Completely Empty",
+    "new_title": "Mary Celeste Ghost Ship: The Unsolved 150-Year Mystery",
+    "thumbnail_refreshed": true,
+    "comment_posted": true,
+    "seo_score": 100,
+    "refreshed_at": "2026-12-15T06:41:20Z"
+  },
+  {
+    "video_id": "oBDODN3Wyt0",
+    "is_short": true,
+    "views_before": 0,
+    "old_title": "Flannan Isles Mystery: All 3 Keepers Vanished #Shorts",
+    "new_title": "The Terrifying Flannan Isles Lighthouse Disappearance #Shorts",
+    "thumbnail_refreshed": false,
+    "comment_posted": true,
+    "seo_score": 90,
+    "refreshed_at": "2026-12-15T06:42:03Z"
+  },
+  {
+    "video_id": "hCcI4k13jjg",
+    "is_short": false,
+    "views_before": 0,
+    "old_title": "Shackleton's Endurance: 22 Men Trapped on Antarctic Ice",
+    "new_title": "Shackleton's Endurance: The Lost Ice Ship Found After 100 Years",
+    "thumbnail_refreshed": true,
+    "comment_posted": true,
+    "seo_score": 100,
+    "refreshed_at": "2026-12-15T06:42:22Z"
+  },
+  {
+    "video_id": "pAzySRhjkeU",
+    "is_short": false,
+    "views_before": 0,
+    "old_title": "SS Baychimo: The Ghost Ship That Sailed Alone for 38 Years",
+    "new_title": "SS Baychimo: The Arctic Ghost Ship That Sailed Itself for 38 Years",
+    "thumbnail_refreshed": false,
+    "comment_posted": true,
+    "seo_score": 85,
+    "refreshed_at": "2026-12-15T06:42:30Z"
+  },
+  {
+    "video_id": "cpsNM6U2f3A",
+    "is_short": false,
+    "views_before": 0,
+    "old_title": "Roanoke Colony Mystery: 115 Settlers Who Vanished",
+    "new_title": "Roanoke Colony Mystery: What Really Happened to the 115 Settlers?",
+    "thumbnail_refreshed": true,
+    "comment_posted": true,
+    "seo_score": 100,
+    "refreshed_at": "2026-12-15T06:43:27Z"
+  },
+  {
+    "video_id": "vSUqneAlvGc",
+    "is_short": false,
+    "views_before": 0,
+    "old_title": "Derinkuyu: The Secret Underground City Behind a Wall",
+    "new_title": "Derinkuyu Underground City: The Secret Tunnel System That Hid 20,000",
+    "thumbnail_refreshed": true,
+    "comment_posted": true,
+    "seo_score": 85,
+    "refreshed_at": "2026-12-15T06:43:44Z"
+  },
+  {
+    "video_id": "JBKpN71uL4c",
+    "is_short": false,
+    "views_before": 0,
+    "old_title": "The Antikythera Mechanism: 2,000-Year-Old Ancient Computer Found",
+    "new_title": "Antikythera Mechanism Explained: The Ancient Computer That Defies Lo",
+    "thumbnail_refreshed": true,
+    "comment_posted": true,
+    "seo_score": 85,
+    "refreshed_at": "2026-12-15T06:44:01Z"
+  },
+  {
+    "video_id": "8hO1-mq7xUk",
+    "is_short": true,
+    "views_before": 0,
+    "old_title": "The Dancing Plague of 1518: The Madness That Killed Hundreds #Shorts",
+    "new_title": "The Bizarre Medieval Dancing Plague Explained #Shorts",
+    "thumbnail_refreshed": false,
+    "comment_posted": true,
+    "seo_score": 90,
+    "refreshed_at": "2026-12-15T06:44:14Z"
+  },
+  {
+    "video_id": "lWneTZr-HYM",
+    "is_short": false,
+    "views_before": 0,
+    "old_title": "The Dancing Plague of 1518: The Madness That Killed Hundreds",
+    "new_title": "Dancing Plague of 1518: The Deadly Madness Explained",
+    "thumbnail_refreshed": true,
+    "comment_posted": true,
+    "seo_score": 100,
+    "refreshed_at": "2026-12-15T06:45:07Z"
+  },
+  {
+    "video_id": "sTP1u_tRj_U",
+    "is_short": false,
+    "views_before": 0,
+    "old_title": "The Taos Hum: The Mysterious Sound Only Two Percent Can Hear",
+    "new_title": "The Taos Hum: The Mysterious Sound Only 2% Can Hear",
+    "thumbnail_refreshed": false,
+    "comment_posted": true,
+    "seo_score": 100,
+    "refreshed_at": "2026-12-15T06:45:18Z"
+  },
+  {
+    "video_id": "6ok4PSUnv-I",
+    "is_short": false,
+    "views_before": 0,
+    "old_title": "Juliane Koepcke: Falling Two Miles Into the Amazon and Surviving",
+    "new_title": "Juliane Koepcke: The Girl Who Fell 2 Miles And Survived 11 Days",
+    "thumbnail_refreshed": true,
+    "comment_posted": true,
+    "seo_score": 100,
+    "refreshed_at": "2026-12-15T06:45:33Z"
+  },
+  {
+    "video_id": "IfWlkljwhu4",
+    "is_short": true,
+    "views_before": 0,
+    "old_title": "Juliane Koepcke: Falling Two Miles Into the Amazon and Surviving #Shorts",
+    "new_title": "She Fell 2 Miles From The Sky And Survived #Shorts",
+    "thumbnail_refreshed": false,
+    "comment_posted": true,
+    "seo_score": 65,
+    "refreshed_at": "2026-12-15T06:45:45Z"
+  },
+  {
+    "video_id": "qoA6CsgtZWM",
+    "is_short": true,
+    "views_before": 0,
+    "old_title": "The Taos Hum: The Mysterious Sound Only Two Percent Can Hear #Shorts",
+    "new_title": "Can You Hear The Mysterious Taos Hum? #Shorts",
+    "thumbnail_refreshed": false,
+    "comment_posted": true,
+    "seo_score": 90,
+    "refreshed_at": "2026-12-15T06:45:58Z"
+  },
+  {
+    "video_id": "LJMuq-yoGAE",
+    "is_short": false,
+    "views_before": 0,
+    "old_title": "The Bronze Age Collapse: How Five Great Empires Fell",
+    "new_title": "Bronze Age Collapse Explained: When the First Global World Died",
+    "thumbnail_refreshed": true,
+    "comment_posted": true,
+    "seo_score": 100,
+    "refreshed_at": "2026-12-15T06:46:43Z"
+  },
+  {
+    "video_id": "TtnMo0SLpto",
+    "is_short": true,
+    "views_before": 0,
+    "old_title": "The Sodder Children: Five Siblings Vanished on Christmas 1945 #Shorts",
+    "new_title": "The Sodder Children Disappearance Solved? #Shorts",
+    "thumbnail_refreshed": false,
+    "comment_posted": true,
+    "seo_score": 90,
+    "refreshed_at": "2026-12-15T06:46:50Z"
+  },
+  {
+    "video_id": "1JLbzN2ychY",
+    "is_short": false,
+    "views_before": 0,
+    "old_title": "The Sodder Children: Five Siblings Vanished on Christmas 1945",
+    "new_title": "Sodder Children: The Christmas Eve Fire That Shocked the World",
+    "thumbnail_refreshed": true,
+    "comment_posted": true,
+    "seo_score": 100,
+    "refreshed_at": "2026-12-15T06:47:07Z"
+  },
+  {
+    "video_id": "4jcj0K_tA-I",
+    "is_short": false,
+    "views_before": 0,
+    "old_title": "1816 Year Without a Summer: When Snow Fell in July",
+    "new_title": "1816 Year Without Summer: The Volcano That Destroyed the World",
+    "thumbnail_refreshed": true,
+    "comment_posted": true,
+    "seo_score": 100,
+    "refreshed_at": "2026-12-15T06:47:30Z"
+  },
+  {
+    "video_id": "WFViggf2XJg",
+    "is_short": true,
+    "views_before": 0,
+    "old_title": "1816 Year Without a Summer: When Snow Fell in July #Shorts",
+    "new_title": "The Forgotten Year Without a Summer in 1816 #Shorts",
+    "thumbnail_refreshed": false,
+    "comment_posted": true,
+    "seo_score": 90,
+    "refreshed_at": "2026-12-15T06:47:40Z"
+  },
+  {
+    "video_id": "Vseqc74zM9Q",
+    "is_short": false,
+    "views_before": 0,
+    "old_title": "The Eye of the Sahara: The Geological Mystery That Baffles Science",
+    "new_title": "Eye of the Sahara: The Geological Mystery Nobody Can Explain",
+    "thumbnail_refreshed": false,
+    "comment_posted": true,
+    "seo_score": 100,
+    "refreshed_at": "2026-12-15T06:47:56Z"
+  },
+  {
+    "video_id": "xHvlIcymZuM",
+    "is_short": false,
+    "views_before": 1,
+    "old_title": "Flannan Isles Mystery: Why 3 Lighthouse Keepers Vanished",
+    "new_title": "Flannan Isles Mystery: The Truth Behind The Vanishing",
+    "thumbnail_refreshed": false,
+    "comment_posted": true,
+    "seo_score": 100,
+    "refreshed_at": "2026-12-15T06:49:48Z"
+  },
+  {
+    "video_id": "C6N-wVR6XIs",
+    "is_short": false,
+    "views_before": 1,
+    "old_title": "The 1977 Wow! Signal: 72-Second Deep Space Mystery",
+    "new_title": "1977 Wow! Signal: The Truth Behind The 72-Second Mystery",
+    "thumbnail_refreshed": false,
+    "comment_posted": true,
+    "seo_score": 100,
+    "refreshed_at": "2026-12-15T06:50:04Z"
+  },
+  {
+    "video_id": "CRYhb6jnn14",
+    "is_short": true,
+    "views_before": 1,
+    "old_title": "The Antikythera Mechanism: 2,000-Year-Old Ancient Computer Found #Shorts",
+    "new_title": "Inside the 2,000-Year-Old Ancient Computer #Shorts",
+    "thumbnail_refreshed": false,
+    "comment_posted": true,
+    "seo_score": 65,
+    "refreshed_at": "2026-12-15T06:50:12Z"
+  },
+  {
+    "video_id": "_4OlwQXX2Vg",
+    "is_short": true,
+    "views_before": 2,
+    "old_title": "The Eye of the Sahara: The Geological Mystery That Baffles Science #Shorts",
+    "new_title": "Is Atlantis Hidden Inside The Eye of the Sahara? #Shorts",
+    "thumbnail_refreshed": false,
+    "comment_posted": true,
+    "seo_score": 90,
+    "refreshed_at": "2026-12-15T06:50:23Z"
+  },
+  {
+    "video_id": "jNy55iMagB8",
+    "is_short": true,
+    "views_before": 3,
+    "old_title": "The Bronze Age Collapse: How Five Great Empires Fell #Shorts",
+    "new_title": "Why the World Suddenly Ended in 1177 BC #Shorts",
+    "thumbnail_refreshed": false,
+    "comment_posted": true,
+    "seo_score": 65,
+    "refreshed_at": "2026-12-15T06:50:35Z"
+  }
+]
