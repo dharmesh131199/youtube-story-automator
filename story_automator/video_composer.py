@@ -524,7 +524,8 @@ def build_shorts_teaser(
 
     vid_lines: List[str] = []
     for r, cdur in zip(render_infos[:n_cuts], cut_durations):
-        start_t = min(3.5, max(0.0, r.duration_seconds - cdur - 0.2))
+        # Start after t=4.5s so landscape chapter lower-third cards never clip into the 9:16 crop
+        start_t = min(4.7, max(0.0, r.duration_seconds - cdur - 0.2))
         end_t = min(r.duration_seconds, start_t + cdur)
         vid_lines.append(f"file '{r.clip_path.resolve().as_posix()}'")
         vid_lines.append(f"inpoint {start_t:.3f}")

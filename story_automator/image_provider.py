@@ -74,19 +74,6 @@ def render_fallback_scene_image(
     gdraw.ellipse([cx - rad, cy - rad, cx + rad, cy + rad], fill=(220, 175, 110, 42))
     glow = glow.filter(ImageFilter.GaussianBlur(radius=48))
     img = Image.alpha_composite(img.convert("RGBA"), glow).convert("RGB")
-
-    draw = ImageDraw.Draw(img)
-    title_font = _load_font(46, bold=True)
-    sub_font = _load_font(24, bold=False)
-
-    label = f"CHAPTER {scene.scene_number:02d}"
-    draw.text((80, height // 2 - 90), label, font=sub_font, fill=(215, 180, 120))
-    wrapped = textwrap.wrap(scene.chapter_title, width=28)
-    y_text = height // 2 - 42
-    for line in wrapped[:2]:
-        draw.text((80, y_text), line, font=title_font, fill=(245, 245, 248))
-        y_text += 58
-
     img.save(output_path, format="PNG")
     return output_path
 
@@ -192,13 +179,56 @@ def _search_wikimedia_urls(query: str, match_terms: list[str]) -> list[str]:
         if ii.get("mime") not in ("image/jpeg", "image/png"):
             continue
         w, h = ii.get("width", 0), ii.get("height", 0)
-        if w >= 800 and h >= 450 and w >= h:
+        if w >= 640 and h >= 360 and w >= h * 0.9:
             url = ii.get("thumburl") or ii.get("url")
             if url:
                 score = sum(1 for t in lower_terms if t in title_l)
                 scored.append((score, url))
     scored.sort(key=lambda pair: pair[0], reverse=True)
     return [u for _, u in scored]
+
+
+MOOD_VISUAL_QUERIES = {
+    "mystery": ["ocean storm night", "abandoned lighthouse", "old wooden ship", "misty forest night", "vintage map compass"],
+    "history": ["ancient ruins stone", "antique manuscript", "historic harbor ship", "medieval architecture", "old archaeological dig"],
+    "scifi": ["deep space nebula", "radio telescope night", "aurora borealis sky", "mountain observatory night", "solar eclipse corona"],
+    "calm": ["arctic pack ice", "siberian wilderness", "polar expedition ship", "open ocean waves", "glacier mountain"],
+}
+
+
+def _search_wikipedia_pageimages(query: str) -> list[str]:
+    """Fallback to English Wikipedia article lead images when Commons keyword search misses."""
+    try:
+        resp = requests.get(
+            "https://en.wikipedia.org/w/api.php",
+            params={
+                "action": "query",
+                "generator": "search",
+                "gsrsearch": query,
+                "gsrlimit": 8,
+                "prop": "pageimages",
+                "piprop": "thumbnail|original",
+                "pithumbsize": 1280,
+                "format": "json",
+            },
+            headers={"User-Agent": "YouTubeStoryAutomator/1.0 (https://github.com)"},
+            timeout=15,
+        )
+        resp.raise_for_status()
+        pages = resp.json().get("query", {}).get("pages", {}).values()
+        urls: list[str] = []
+        for page in pages:
+            thumb = page.get("thumbnail") or {}
+            orig = page.get("original") or {}
+            w = thumb.get("width") or orig.get("width") or 0
+            h = thumb.get("height") or orig.get("height") or 0
+            url = thumb.get("source") or orig.get("source") or ""
+            if url and w >= 600 and h >= 340 and w >= h * 0.85:
+                if not any(tok in url.lower() for tok in SKIP_MEDIA_TOKENS):
+                    urls.append(url)
+        return urls
+    except Exception:
+        return []
 
 
 def _fetch_wikimedia_image(
@@ -208,8 +238,9 @@ def _fetch_wikimedia_image(
     used_urls: Set[str],
     width: int = 1280,
     height: int = 720,
+    mood: str = "mystery",
 ) -> bool:
-    """Fetch a unique high-res landscape archival/stock photo from Wikimedia Commons."""
+    """Fetch a unique high-res landscape archival/stock photo from Wikimedia Commons or Wikipedia."""
     raw_terms = scene.search_keywords or scene.chapter_title or project_title
     words = [w for w in re.findall(r"[A-Za-z0-9]+", raw_terms) if len(w) > 2]
     title_words = [w for w in re.findall(r"[A-Za-z0-9]+", project_title) if len(w) > 3]
@@ -221,18 +252,25 @@ def _fetch_wikimedia_image(
         queries.append(f"{words[1]} {words[2]}")
     elif len(words) == 2:
         queries.append(" ".join(words))
+    elif len(words) == 1:
+        queries.append(words[0])
     if len(title_words) >= 2:
         queries.append(" ".join(title_words[:2]))
     if len(words) >= 2:
         queries.append(f"{words[0]} {words[-1]}")
+    # Always append thematic fallback queries so scenes don't degrade to blank cards
+    queries.extend(MOOD_VISUAL_QUERIES.get(mood, MOOD_VISUAL_QUERIES["mystery"]))
 
     match_terms = words + title_words[:3]
 
-    for q in dict.fromkeys(queries):
+    for idx_q, q in enumerate(dict.fromkeys(queries)):
+        urls: list[str] = []
         try:
-            urls = _search_wikimedia_urls(q, match_terms)
+            urls.extend(_search_wikimedia_urls(q, match_terms))
         except Exception:
-            continue
+            pass
+        if idx_q < 4 and not urls:
+            urls.extend(_search_wikipedia_pageimages(q))
         for url in urls:
             if url in used_urls:
                 continue
@@ -302,7 +340,7 @@ def resolve_scene_images(
             except Exception as exc:
                 print(f"      Gemini image fallback to Wikimedia for scene {scene.scene_number}: {exc}")
 
-        # 3. Free-tier Wikimedia Commons archival/documentary imagery
+        # 3. Free-tier Wikimedia Commons + Wikipedia archival/documentary imagery
         if config.images.provider in ("wikimedia", "gemini"):
             ok = _fetch_wikimedia_image(
                 scene=scene,
@@ -311,6 +349,7 @@ def resolve_scene_images(
                 used_urls=used_urls,
                 width=config.video.width,
                 height=config.video.height,
+                mood=config.audio_bed.mood,
             )
             if ok:
                 resolved.append(dest)

@@ -29,6 +29,28 @@ IRRELEVANT_AUTOCOMPLETE_TERMS = (
     "tamil",
     "telugu",
     "malayalam",
+    "movie",
+    "film",
+    "trailer",
+    "full movie",
+    "interview",
+    "dhruv rathee",
+    "reaction",
+    "podcast",
+    "song",
+    "music video",
+    "lyrics",
+    "game",
+    "gameplay",
+    "netflix",
+    "season",
+    "episode",
+    "book",
+    "summary",
+    "rising",
+    "anime",
+    "roblox",
+    "minecraft",
 )
 
 
@@ -172,13 +194,13 @@ def optimize_and_score_metadata(
     else:
         notes.append("Fewer than 10 tags")
 
-    # Ensure primary + secondary keywords appear in top of description + add question & hashtags
+    # Preserve gripping narrative hook at top of description; add missing SEO phrases cleanly below
     top_kws = [k for k in research.autocomplete_keywords[:3] if k.lower() not in description.lower()]
     desc_parts = [description.strip()]
-    if top_kws:
-        desc_parts.insert(0, f"Explore the true documentary story of {', '.join(top_kws[:2])}.")
     if engagement_question:
         desc_parts.append(f"\nWhat do you think really happened? {engagement_question.strip()}")
+    if top_kws:
+        desc_parts.append(f"\nTopics covered: {', '.join(top_kws[:3])}.")
 
     hashtags = []
     for t in final_tags[:4]:

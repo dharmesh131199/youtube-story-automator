@@ -157,6 +157,7 @@ def run_story_pipeline(
         "tags": opt_tags,
         "video_file": str(final_mp4.resolve()),
         "short_video_file": str(short_mp4.resolve()) if short_mp4 else None,
+        "short_subtitles_file": str((work_dir / "short_subtitles.srt").resolve()) if short_mp4 else None,
         "thumbnail_file": str(thumb_path.resolve()),
         "subtitles_file": str(srt_path.resolve()),
         "chapters_file": str(chapters_path.resolve()),

@@ -76,8 +76,8 @@ Strict requirements:
 6. Alternate `camera_motion` thoughtfully across scenes using only: "zoom_in", "zoom_out", "pan_left", "pan_right".
 7. Set `slug` to "{story_slug}" and `target_minutes` to {minutes:.1f}.
 8. Search-optimized YouTube packaging:
-   - `title`: Under 62 characters. MUST lead with the searchable subject/person/place PLUS a high-curiosity open loop (e.g., "Derinkuyu: The Underground City Found Behind a Basement Wall").
-   - `short_title`: 36 to 52 characters (do NOT include #Shorts). MUST include the core searchable subject name PLUS a scroll-stopping hook for mobile.
+   - `title`: Under 64 characters. Lead with a universal, high-curiosity mystery or survival hook alongside the core subject so viewers unfamiliar with the name still click (e.g., "Left Alone in the Arctic for 2 Years: Ada Blackjack").
+   - `short_title`: 36 to 54 characters (do NOT include #Shorts). MUST include the core searchable subject name PLUS a scroll-stopping hook so Shorts Search and Shorts Feed both classify it accurately.
    - `short_hook_narration`: Strictly 55 to 70 spoken words (~18-24 seconds) engineered for 80%+ Shorts Stayed-to-watch retention! First sentence MUST be 6-10 jarring words with an immediate visual contradiction (NEVER start with a date, year, or slow intro like "In 1948..."). Follow with 2 rapid twists, ending with "Watch the full mystery on my channel now."
    - `thumbnail_text`: Strictly 2 to 4 punchy uppercase words creating urgent curiosity (e.g., "FOUND EMPTY", "72 SECONDS", "115 VANISHED") — never repeat the full title.
    - `engagement_question`: A 1-sentence question for viewers to debate in the comments.

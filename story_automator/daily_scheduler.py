@@ -252,14 +252,21 @@ def run_daily_batch(
                     if profile.use_scheduled_publish
                     else None
                 )
-                full_url = upload_info.get("watch_url", "")
                 raw_short_title = (metadata.get("short_title") or metadata["title"]).strip()
-                short_base = raw_short_title[:56].rstrip(" -:|")
+                short_base = raw_short_title.replace("#Shorts", "").strip().rstrip(" -:|")
                 short_research = research_topic_seo(metadata["title"])
+                kw_tokens = [tok for tok in short_research.primary_keyword.lower().split() if len(tok) > 2]
+                if kw_tokens and not all(tok in short_base.lower() for tok in kw_tokens[:2]):
+                    subject_prefix = short_research.primary_keyword.title()
+                    short_base = f"{subject_prefix}: {short_base}"
+                if len(short_base) < 35:
+                    short_base = f"{short_base} Mystery Explained"
+                short_base = short_base[:56].rstrip(" -:|")
                 kw_line = ", ".join(short_research.autocomplete_keywords[:4]) or metadata["title"]
                 raw_short_desc = (
-                    f"{metadata['title']} — watch the full {metadata['duration_formatted']} documentary on {profile.channel_name}: {full_url}\n\n"
-                    f"Dive deeper into the real historical evidence, timeline, and competing theories behind {kw_line}."
+                    f"{metadata['title']} — watch the full {metadata['duration_formatted']} documentary now on {profile.channel_name}!\n\n"
+                    f"Dive deeper into the real historical evidence, timeline, eyewitness reports, and competing theories behind {kw_line}. "
+                    f"Subscribe for new unexplained true mysteries and survival documentaries every day."
                 )
                 s_title, s_desc, s_tags, s_score, _ = optimize_and_score_metadata(
                     title=short_base,
@@ -272,6 +279,7 @@ def run_daily_batch(
                     "description": f"{s_desc}\n#Shorts",
                     "tags": list(dict.fromkeys(["Shorts", *s_tags]))[:20],
                     "video_file": short_file,
+                    "subtitles_file": metadata.get("short_subtitles_file"),
                     "mood": metadata.get("mood"),
                 }
                 print(f"      Uploading paired 9:16 Short (SEO={s_score}/100, publish_at={short_publish_iso or 'immediate'})...")
@@ -284,7 +292,7 @@ def run_daily_batch(
                     category_id=profile.category_id,
                     default_language=profile.default_language,
                     made_for_kids=profile.made_for_kids,
-                    upload_captions=False,
+                    upload_captions=profile.upload_captions,
                     auto_playlist=False,
                 )
                 short_upload_info = {
