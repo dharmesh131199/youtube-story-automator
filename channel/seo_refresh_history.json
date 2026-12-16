@@ -262,5 +262,82 @@
     "comment_posted": true,
     "seo_score": 65,
     "refreshed_at": "2026-12-15T06:50:35Z"
+  },
+  {
+    "video_id": "pAzySRhjkeU",
+    "is_short": false,
+    "views_before": 0,
+    "old_title": "SS Baychimo: The Arctic Ghost Ship That Sailed Itself for 38 Years",
+    "new_title": "SS Baychimo: The Arctic Ghost Ship That Sailed Alone for 38 Years",
+    "thumbnail_refreshed": true,
+    "comment_posted": false,
+    "seo_score": 100,
+    "refreshed_at": "2026-12-16T12:44:52Z"
+  },
+  {
+    "video_id": "sTP1u_tRj_U",
+    "is_short": false,
+    "views_before": 0,
+    "old_title": "The Taos Hum: The Mysterious Sound Only 2% Can Hear",
+    "new_title": "The Taos Hum: The Unsolved Sound Driving People Mad",
+    "thumbnail_refreshed": true,
+    "comment_posted": false,
+    "seo_score": 100,
+    "refreshed_at": "2026-12-16T12:46:05Z"
+  },
+  {
+    "video_id": "Vseqc74zM9Q",
+    "is_short": false,
+    "views_before": 0,
+    "old_title": "Eye of the Sahara: The Geological Mystery Nobody Can Explain",
+    "new_title": "Eye of the Sahara: The Real Mystery Behind Earth's Crater",
+    "thumbnail_refreshed": true,
+    "comment_posted": false,
+    "seo_score": 100,
+    "refreshed_at": "2026-12-16T12:46:19Z"
+  },
+  {
+    "video_id": "xHvlIcymZuM",
+    "is_short": false,
+    "views_before": 1,
+    "old_title": "Flannan Isles Mystery: The Truth Behind The Vanishing",
+    "new_title": "Flannan Isles Mystery: 3 Keepers Vanished Without a Trace",
+    "thumbnail_refreshed": true,
+    "comment_posted": false,
+    "seo_score": 100,
+    "refreshed_at": "2026-12-16T12:46:29Z"
+  },
+  {
+    "video_id": "C6N-wVR6XIs",
+    "is_short": false,
+    "views_before": 1,
+    "old_title": "1977 Wow! Signal: The Truth Behind The 72-Second Mystery",
+    "new_title": "1977 Wow! Signal: The Real Truth Behind The 72-Second Mystery",
+    "thumbnail_refreshed": true,
+    "comment_posted": false,
+    "seo_score": 100,
+    "refreshed_at": "2026-12-16T12:46:36Z"
+  },
+  {
+    "video_id": "HGGE2sBqmu4",
+    "is_short": true,
+    "views_before": 0,
+    "old_title": "The Woman Who Outlived the Arctic #Shorts",
+    "new_title": "Woman Documentary: Ada Blackjack: The Forgotten Arctic #Shorts",
+    "thumbnail_refreshed": false,
+    "comment_posted": true,
+    "seo_score": 90,
+    "refreshed_at": "2026-12-16T12:46:43Z"
+  },
+  {
+    "video_id": "1s4yydPH_8w",
+    "is_short": false,
+    "views_before": 0,
+    "old_title": "Ada Blackjack: The Forgotten Woman Who Outlived the Arctic",
+    "new_title": "Ada Blackjack: The Forgotten Arctic Survival Miracle",
+    "thumbnail_refreshed": true,
+    "comment_posted": true,
+    "seo_score": 100,
+    "refreshed_at": "2026-12-16T12:46:54Z"
   }
 ]
