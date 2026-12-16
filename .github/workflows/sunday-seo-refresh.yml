@@ -2,8 +2,8 @@ name: Sunday Existing-Video SEO Refresh
 
 on:
   schedule:
-    # 04:00 UTC Sunday = 09:30 AM IST Sunday (separated from 00:00 IST daily upload run)
-    - cron: "0 4 * * 0"
+    # 04:23 UTC Sunday = 09:53 AM IST Sunday (off-peak minute; separated from daily midnight batch)
+    - cron: "23 4 * * 0"
   workflow_dispatch:
     inputs:
       max_videos:
@@ -14,6 +14,10 @@ on:
         description: "Only optimize public videos with views <= this threshold"
         required: false
         default: "100"
+      min_age_hours:
+        description: "Skip videos newer than this many hours"
+        required: false
+        default: "48"
       dry_run:
         description: "Preview eligible videos without modifying YouTube"
         type: boolean
@@ -59,10 +63,11 @@ jobs:
               print("ERROR: Missing GitHub Repository Secrets:", ", ".join(missing))
               sys.exit(1)
           PY
+          python -u -m story_automator youtube-whoami --profile dharmesh-qtonz-dev --credentials-dir credentials
 
       - name: Refresh SEO on existing low-view videos
         run: |
-          ARGS="--profile-file channel/channel_profile.json --refresh-history-file channel/seo_refresh_history.json --credentials-dir credentials --max-videos ${{ github.event.inputs.max_videos || '5' }} --max-views ${{ github.event.inputs.max_views || '100' }}"
+          ARGS="--profile-file channel/channel_profile.json --refresh-history-file channel/seo_refresh_history.json --credentials-dir credentials --max-videos ${{ github.event.inputs.max_videos || '5' }} --max-views ${{ github.event.inputs.max_views || '100' }} --min-age-hours ${{ github.event.inputs.min_age_hours || '48' }}"
           if [ "${{ github.event.inputs.dry_run }}" = "true" ]; then
             ARGS="$ARGS --dry-run"
           fi
@@ -73,6 +78,7 @@ jobs:
         run: |
           git config user.name "youtube-story-bot"
           git config user.email "bot@users.noreply.github.com"
+          git pull --rebase --autostash origin main || true
           git add channel/seo_refresh_history.json
           if ! git diff --cached --quiet; then
             git commit -m "chore: record weekly Sunday SEO refresh [skip ci]"

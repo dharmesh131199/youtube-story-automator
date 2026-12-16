@@ -13,7 +13,7 @@ from pydantic import BaseModel, Field
 from .pipeline import load_config, run_story_pipeline
 from .schemas import ChannelConfig
 from .script_generator import slugify
-from .seo_optimizer import optimize_and_score_metadata, research_topic_seo
+from .seo_optimizer import ensure_short_entity_title, optimize_and_score_metadata, research_topic_seo
 from .youtube_uploader import upload_video_package
 
 
@@ -253,15 +253,8 @@ def run_daily_batch(
                     else None
                 )
                 raw_short_title = (metadata.get("short_title") or metadata["title"]).strip()
-                short_base = raw_short_title.replace("#Shorts", "").strip().rstrip(" -:|")
                 short_research = research_topic_seo(metadata["title"])
-                kw_tokens = [tok for tok in short_research.primary_keyword.lower().split() if len(tok) > 2]
-                if kw_tokens and not all(tok in short_base.lower() for tok in kw_tokens[:2]):
-                    subject_prefix = short_research.primary_keyword.title()
-                    short_base = f"{subject_prefix}: {short_base}"
-                if len(short_base) < 35:
-                    short_base = f"{short_base} Mystery Explained"
-                short_base = short_base[:56].rstrip(" -:|")
+                short_base = ensure_short_entity_title(raw_short_title, short_research)
                 kw_line = ", ".join(short_research.autocomplete_keywords[:4]) or metadata["title"]
                 raw_short_desc = (
                     f"{metadata['title']} — watch the full {metadata['duration_formatted']} documentary now on {profile.channel_name}!\n\n"

@@ -17,7 +17,7 @@ from pydantic import BaseModel, Field
 from .daily_scheduler import ChannelProfile
 from .image_provider import _fetch_wikimedia_image, create_youtube_thumbnail
 from .schemas import StoryProject, StoryScene
-from .seo_optimizer import optimize_and_score_metadata, research_topic_seo
+from .seo_optimizer import ensure_short_entity_title, optimize_and_score_metadata, research_topic_seo
 from .youtube_uploader import load_credentials, post_engagement_comment
 
 
@@ -84,7 +84,7 @@ def _generate_refreshed_seo(
     from google.genai import types
 
     kind_note = (
-        "This is a vertical YouTube Short; `new_title` must stay under 56 chars (do NOT include #Shorts, it will be appended)."
+        "This is a vertical YouTube Short; `new_title` must stay under 56 chars, MUST include the searchable subject name plus a scroll-stopping hook (do NOT include #Shorts, it will be appended)."
         if is_short
         else "This is a 5-10 min long-form documentary; `new_title` must stay under 68 chars and lead with the searchable subject + curiosity hook."
     )
@@ -163,11 +163,24 @@ def run_sunday_seo_refresh(
 
     now_utc = datetime.now(timezone.utc)
     cooldown_cutoff = now_utc - timedelta(days=cooldown_days)
-    recently_refreshed = {
-        h["video_id"]
-        for h in history
-        if h.get("video_id") and (_parse_iso_dt(h.get("refreshed_at")) or datetime.min.replace(tzinfo=timezone.utc)) > cooldown_cutoff
-    }
+    latest_by_vid: Dict[str, Dict[str, Any]] = {}
+    for h in history:
+        vid_h = h.get("video_id")
+        if vid_h:
+            latest_by_vid[vid_h] = h
+
+    def _needs_thumb_retry(v_obj: Dict[str, Any]) -> bool:
+        vid_v = v_obj["id"]
+        is_sh = _is_short_video(v_obj.get("snippet", {}), v_obj.get("contentDetails", {}))
+        v_views = int(v_obj.get("statistics", {}).get("viewCount", 0))
+        prev = latest_by_vid.get(vid_v)
+        return bool(refresh_thumbnails and not is_sh and v_views < 50 and prev is not None and not prev.get("thumbnail_refreshed", False))
+
+    recently_refreshed = set()
+    for vid_h, rec in latest_by_vid.items():
+        ref_dt = _parse_iso_dt(rec.get("refreshed_at")) or datetime.min.replace(tzinfo=timezone.utc)
+        if ref_dt > cooldown_cutoff:
+            recently_refreshed.add(vid_h)
 
     # Fetch video details in batches of 50
     candidates: List[Dict[str, Any]] = []
@@ -181,7 +194,7 @@ def run_sunday_seo_refresh(
             vid = v["id"]
             if v.get("status", {}).get("privacyStatus") != "public":
                 continue
-            if vid in recently_refreshed:
+            if vid in recently_refreshed and not _needs_thumb_retry(v):
                 continue
             pub_dt = _parse_iso_dt(v.get("snippet", {}).get("publishedAt"))
             if pub_dt and (now_utc - pub_dt) < timedelta(hours=min_age_hours):
@@ -191,9 +204,10 @@ def run_sunday_seo_refresh(
                 continue
             candidates.append(v)
 
-    # Prioritize lowest-view videos, then oldest first
+    # Prioritize missing-thumbnail retries first, then lowest views, then oldest
     candidates.sort(
         key=lambda v: (
+            0 if _needs_thumb_retry(v) else 1,
             int(v.get("statistics", {}).get("viewCount", 0)),
             v.get("snippet", {}).get("publishedAt", ""),
         )
@@ -238,25 +252,36 @@ def run_sunday_seo_refresh(
         )
 
         raw_new_title = refreshed.new_title.replace("#Shorts", "").strip()
+        candidate_tags = list(dict.fromkeys((["Shorts"] if is_short else []) + refreshed.tags))
         if is_short:
-            base_title = raw_new_title[:58].rstrip(" -:|")
-            candidate_title = f"{base_title} #Shorts"
+            candidate_title = ensure_short_entity_title(raw_new_title, research)
         else:
             candidate_title = raw_new_title[:68]
 
         combined_body = refreshed.hook_paragraph.strip()
         if preserved_tail:
             combined_body = f"{combined_body}\n\n{preserved_tail}"
+        if is_short:
+            combined_body = re.sub(r"https?://(?:www\.)?youtube\.com/watch\S*", "", combined_body).strip()
+            if len(combined_body) < 220:
+                combined_body = (
+                    f"{combined_body}\n\n"
+                    f"Watch the full documentary breakdown on {profile.channel_name}!"
+                ).strip()
 
         opt_title, opt_desc, opt_tags, seo_score, _notes = optimize_and_score_metadata(
             title=candidate_title,
             description=combined_body,
-            tags=refreshed.tags,
+            tags=candidate_tags,
             research=research,
-            engagement_question="" if is_short else refreshed.engagement_question,
+            engagement_question=refreshed.engagement_question,
         )
-        if is_short and "#shorts" not in opt_title.lower():
+        if is_short:
             opt_title = f"{opt_title[:58].rstrip()} #Shorts"
+            if "#shorts" not in opt_desc.lower():
+                opt_desc = f"{opt_desc}\n#Shorts"
+            if "Shorts" not in opt_tags:
+                opt_tags = ["Shorts", *opt_tags][:20]
 
         new_snippet = {
             "title": opt_title[:100],

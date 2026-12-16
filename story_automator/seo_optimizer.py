@@ -219,3 +219,17 @@ def optimize_and_score_metadata(
         score += 10
 
     return clean_title, final_desc, final_tags, min(100, score), notes
+
+
+def ensure_short_entity_title(raw_title: str, research: KeywordResearch) -> str:
+    """Ensure a Short title keeps its core searchable entity name and hits 35-58 chars pre-#Shorts."""
+    short_base = raw_title.replace("#Shorts", "").replace("#shorts", "").strip().rstrip(" -:|")
+    kw_tokens = [tok for tok in research.primary_keyword.lower().split() if len(tok) > 2]
+    if kw_tokens and not all(tok in short_base.lower() for tok in kw_tokens[:2]):
+        subject_prefix = research.primary_keyword.title()
+        short_base = f"{subject_prefix}: {short_base}" if short_base else subject_prefix
+    if len(short_base) < 35:
+        short_base = f"{short_base} Mystery Explained"
+    if len(short_base) > 56:
+        short_base = short_base[:56].rsplit(" ", 1)[0]
+    return short_base.rstrip(" -:|")
