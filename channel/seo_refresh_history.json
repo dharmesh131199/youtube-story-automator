@@ -339,5 +339,49 @@
     "comment_posted": true,
     "seo_score": 100,
     "refreshed_at": "2026-12-16T12:46:54Z"
+  },
+  {
+    "video_id": "YCgorxlQi0U",
+    "is_short": true,
+    "views_before": 0,
+    "old_title": "The Dead Man's Unbreakable Code #Shorts",
+    "new_title": "Dead Man'S Ridge: The Dead Body Mystery Nobody Can Solve #Shorts",
+    "thumbnail_refreshed": false,
+    "comment_posted": true,
+    "seo_score": 90,
+    "refreshed_at": "2026-12-20T10:15:22Z"
+  },
+  {
+    "video_id": "jBe369dJi14",
+    "is_short": false,
+    "views_before": 0,
+    "old_title": "Taman Shud: The Unbreakable Cipher Left in a Dead Man's Pocket",
+    "new_title": "Taman Shud Case: The Unsolved Mystery of the Somerton Man's Code",
+    "thumbnail_refreshed": true,
+    "comment_posted": true,
+    "seo_score": 75,
+    "refreshed_at": "2026-12-20T10:15:59Z"
+  },
+  {
+    "video_id": "9Nl_Rz6jiMc",
+    "is_short": true,
+    "views_before": 0,
+    "old_title": "Fighter Jet That Can Hover: The Pilot Who Flew Straight #Shorts",
+    "new_title": "The Fighter Jet That Can Hover Mid-Air #Shorts",
+    "thumbnail_refreshed": false,
+    "comment_posted": true,
+    "seo_score": 90,
+    "refreshed_at": "2026-12-20T10:16:01Z"
+  },
+  {
+    "video_id": "XWMVfwtEhJM",
+    "is_short": false,
+    "views_before": 1,
+    "old_title": "The Fighter Jet That Collided with a UFO in Mid-Air",
+    "new_title": "Fighter Jet Disappears After Mid-Air UFO Collision",
+    "thumbnail_refreshed": true,
+    "comment_posted": true,
+    "seo_score": 100,
+    "refreshed_at": "2026-12-20T10:16:06Z"
   }
 ]
