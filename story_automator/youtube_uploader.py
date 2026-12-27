@@ -8,6 +8,7 @@ import time
 from pathlib import Path
 from typing import Any, Dict, Optional
 
+from google.auth.exceptions import RefreshError
 from google.auth.transport.requests import Request
 from google.oauth2.credentials import Credentials
 from google_auth_oauthlib.flow import InstalledAppFlow
@@ -52,7 +53,22 @@ def load_credentials(
 
     creds = Credentials.from_authorized_user_file(str(token_path), YOUTUBE_SCOPES)
     if creds and creds.expired and creds.refresh_token:
-        creds.refresh(Request())
+        try:
+            creds.refresh(Request())
+        except RefreshError as err:
+            message = (
+                f"YouTube OAuth refresh token for profile '{profile_name}' has expired or been revoked ({err}). "
+                "Google Cloud OAuth apps in 'Testing' mode expire refresh tokens after 7 days. "
+                "Switch Publishing status to 'In production' in Google Cloud Console -> OAuth consent screen, "
+                "then regenerate the token locally:\n"
+                f"  python -m story_automator youtube-auth --profile {profile_name} --no-browser\n"
+                f"  python -m story_automator youtube-whoami --profile {profile_name}\n"
+                "and update the YOUTUBE_TOKEN_JSON GitHub Actions secret with the new token.json contents."
+            )
+            if os.environ.get("GITHUB_ACTIONS") == "true":
+                single_line = " ".join(line.strip() for line in message.splitlines())
+                print(f"::error title=YouTube OAuth token expired or revoked::{single_line}", flush=True)
+            raise RuntimeError(message) from err
         token_path.write_text(creds.to_json(), encoding="utf-8")
     elif not creds or not creds.valid:
         raise RuntimeError(
